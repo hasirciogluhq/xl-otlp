@@ -4,7 +4,7 @@ Reads [OpenTelemetry](https://opentelemetry.io/docs/specs/otlp/) data (OTLP) sen
 [xlang](https://github.com/hasirciogluhq/xlang).
 
 It is the part of a telemetry server between the HTTP body and the store: bytes in, typed records out, and the bodies of the answers the
-specification asks for. It knows no HTTP library. Logs work; traces and metrics are not built yet.
+specification asks for. It knows no HTTP library. Logs and traces work; metrics are not built yet.
 
 ## Install
 
@@ -40,6 +40,26 @@ fn answer(contentType: *String, body: *String) -> (i32, String) {
 }
 ```
 
+`/v1/traces` is the same with `readTraces`, which gives an `ExportTraceServiceRequest`:
+
+```xlang
+from "std" import String, Result, println
+from "github.com/hasirciogluhq/xl-otlp" import Encoding, readTraces, StatusCode
+
+fn printSpans(body: *String) {
+    switch readTraces(body, Encoding.Json) {
+        case Result.Err(p) { println("{}", &p.text()) }
+        case Result.Ok(traces) {
+            for r in traces.resourceSpans {
+                for s in r.scopeSpans {
+                    for span in s.spans { println("{} {} {}", &span.name, span.duration(), span.status.kind() == StatusCode.Error) }
+                }
+            }
+        }
+    }
+}
+```
+
 [examples/show.xl](examples/show.xl) prints the records of a file.
 
 | | |
@@ -48,27 +68,32 @@ fn answer(contentType: *String, body: *String) -> (i32, String) {
 | `contentTypeOf(encoding)` | the `Content-Type` of the answer |
 | `readLogs(&body, encoding) -> Result<ExportLogsServiceRequest, Problem>` | the records of a request, already without its gzip |
 | `readLogsWithin(&body, encoding, &limits)` | the same with your own `Limits` for size (64 MiB), depth (100 messages) and number of elements |
+| `readTraces(&body, encoding)`, `readTracesWithin(..)` | the same two for `/v1/traces` |
 | `attribute(&attributes, "service.name") -> *Value` | the value of an attribute, `nil` without one |
 | `acceptedBody(encoding)` | the body for 200 |
 | `partialLogsBody(encoding, rejected, &message)` | the body for 200 when some records were not taken |
+| `partialTracesBody(encoding, rejected, &message)` | the same when some spans were not taken |
 | `badRequestBody(encoding, &problem)` | the body for 400, with the place of the problem |
 | `failureBody(encoding, &message)` | the body for any other 4xx or 5xx |
 
 The messages have the names and fields of [opentelemetry-proto](https://github.com/open-telemetry/opentelemetry-proto). A `LogRecord`
-also has `time()`, which is when it happened or else when it was seen, and `level()`, the range of its severity number.
+also has `time()`, which is when it happened or else when it was seen, and `level()`, the range of its severity number. A `Span` has
+`spanKind()` and `duration()`, and its `status.kind()` is the enum of the status code. The `kind` and `code` fields keep the number sent.
 
 ## What is taken
 
 - Fields that are not known are passed over, in both encodings.
 - Text that is not UTF-8 is repaired with U+FFFD. The specification asks for that; the request is not refused.
-- A trace or span id of a wrong length, with zeros only or not in hex is empty in the record: it then belongs to no trace.
+- A trace or span id of a wrong length, with zeros only or not in hex is empty in the record or span: it then belongs to no trace.
+  A receiver should reject a span without both ids.
 - An `intValue` in JSON that does not fit an `i64` becomes a `Double`. The JavaScript SDK sends 1e21 this way, and one attribute should
   not cost the whole request.
 - Everything else that breaks the rules of the encoding gives a `Problem` with the path (`resourceLogs[0].scopeLogs[0].logRecords[3]`).
 
 ## Not built
 
-- Traces, metrics and profiles.
+- Metrics and profiles.
+- `Span.type`, still in development in the specification, is ignored.
 - gRPC, and writing requests: this is the side of the server.
 - The references into a string table (`*_strindex`), which only profiles use, are ignored without a warning.
 - Entity references of a resource (`entity_refs`), still in development in the specification, are ignored.
@@ -80,7 +105,7 @@ xl test          # inline tests, then both encodings against bytes of the offici
 test/run.sh      # what CI runs
 ```
 
-`test/fixtures.py` makes those bytes. `test/data/logs.json` and `test/data/events.json` are the examples of opentelemetry-proto
+`test/fixtures.py` makes those bytes. `logs.json`, `events.json` and `trace.json` in `test/data` are the examples of opentelemetry-proto
 (Apache 2.0).
 
 Releases are made by [release-please](https://github.com/googleapis/release-please) from

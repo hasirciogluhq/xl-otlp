@@ -6,11 +6,20 @@ from "common" import Value, AnyValue, ArrayValue, KeyValueList, KeyValue, Instru
 from "logs" import ExportLogsServiceRequest, ResourceLogs, ScopeLogs, LogRecord
 from "number" import parseWhole
 from "reader" import JsonReader
+from "traces" import ExportTraceServiceRequest, ResourceSpans, ScopeSpans, Span, SpanEvent, SpanLink, Status
 
 export fn readLogsRequest(r: *JsonReader, out: *ExportLogsServiceRequest) {
     if !r.object() { return }
     while r.member() {
         if r.key == "resourceLogs" { readList(r, &out.resourceLogs, readResourceLogs, "resourceLogs") }
+        else { r.skip() }
+    }
+}
+
+export fn readTracesRequest(r: *JsonReader, out: *ExportTraceServiceRequest) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resourceSpans" { readList(r, &out.resourceSpans, readResourceSpans, "resourceSpans") }
         else { r.skip() }
     }
 }
@@ -152,4 +161,80 @@ fn readMap(r: *JsonReader) -> Value {
         }
     }
     return Value.Map(out)
+}
+
+fn readResourceSpans(r: *JsonReader, out: *ResourceSpans) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resource" { readResource(r, &out.resource) }
+        else if r.key == "scopeSpans" { readList(r, &out.scopeSpans, readScopeSpans, "scopeSpans") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readScopeSpans(r: *JsonReader, out: *ScopeSpans) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "scope" { readScope(r, &out.scope) }
+        else if r.key == "spans" { readList(r, &out.spans, readSpan, "spans") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readSpan(r: *JsonReader, out: *Span) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "traceId" { r.id(&out.traceId) }
+        else if r.key == "spanId" { r.id(&out.spanId) }
+        else if r.key == "traceState" { r.text(&out.traceState) }
+        else if r.key == "parentSpanId" { r.id(&out.parentSpanId) }
+        else if r.key == "name" { r.text(&out.name) }
+        else if r.key == "kind" { out.kind = r.i32() }
+        else if r.key == "startTimeUnixNano" { out.startTimeUnixNano = r.u64() }
+        else if r.key == "endTimeUnixNano" { out.endTimeUnixNano = r.u64() }
+        else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else if r.key == "events" { readList(r, &out.events, readEvent, "events") }
+        else if r.key == "droppedEventsCount" { out.droppedEventsCount = r.u32() }
+        else if r.key == "links" { readList(r, &out.links, readLink, "links") }
+        else if r.key == "droppedLinksCount" { out.droppedLinksCount = r.u32() }
+        else if r.key == "status" { readStatus(r, &out.status) }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readStatus(r: *JsonReader, out: *Status) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "message" { r.text(&out.message) }
+        else if r.key == "code" { out.code = r.i32() }
+        else { r.skip() }
+    }
+}
+
+fn readEvent(r: *JsonReader, out: *SpanEvent) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "name" { r.text(&out.name) }
+        else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readLink(r: *JsonReader, out: *SpanLink) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "traceId" { r.id(&out.traceId) }
+        else if r.key == "spanId" { r.id(&out.spanId) }
+        else if r.key == "traceState" { r.text(&out.traceState) }
+        else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else { r.skip() }
+    }
 }

@@ -2,10 +2,11 @@
 from "std" import String, Option, Result, assert
 from "github.com/hasirciogluhq/xl-ulak" import create, Problem, Limits, defaultLimits
 from "github.com/hasirciogluhq/xl-proto" import protoDecodeWithin
-from "clean" import cleanLogs
-from "json" import readLogsRequest
+from "clean" import cleanLogs, cleanTraces
+from "json" import readLogsRequest, readTracesRequest
 from "logs" import ExportLogsServiceRequest
 from "reader" import JsonReader
+from "traces" import ExportTraceServiceRequest
 
 export enum Encoding { Protobuf, Json }
 
@@ -37,15 +38,37 @@ export fn readLogs(body: *String, encoding: Encoding) -> Result<ExportLogsServic
 
 /// The same with limits of your own.
 export fn readLogsWithin(body: *String, encoding: Encoding, limits: *Limits) -> Result<ExportLogsServiceRequest, Problem> {
-    local out = (encoding == Encoding.Json ? readJson(body, limits) : protoDecodeWithin<ExportLogsServiceRequest>(body, limits))?
+    local out = (encoding == Encoding.Json ? readLogsJson(body, limits) : protoDecodeWithin<ExportLogsServiceRequest>(body, limits))?
     cleanLogs(&out)
     return Result.Ok(out)
 }
 
-fn readJson(body: *String, limits: *Limits) -> Result<ExportLogsServiceRequest, Problem> {
+/// Reads the body of a request to `/v1/traces`, already without its gzip.
+export fn readTraces(body: *String, encoding: Encoding) -> Result<ExportTraceServiceRequest, Problem> {
+    local limits = defaultLimits()
+    return readTracesWithin(body, encoding, &limits)
+}
+
+/// The same with limits of your own.
+export fn readTracesWithin(body: *String, encoding: Encoding, limits: *Limits) -> Result<ExportTraceServiceRequest, Problem> {
+    local out = (encoding == Encoding.Json ? readTracesJson(body, limits) : protoDecodeWithin<ExportTraceServiceRequest>(body, limits))?
+    cleanTraces(&out)
+    return Result.Ok(out)
+}
+
+fn readLogsJson(body: *String, limits: *Limits) -> Result<ExportLogsServiceRequest, Problem> {
     local out = create<ExportLogsServiceRequest>()
     local r = JsonReader(body, limits)
     readLogsRequest(&r, &out)
+    r.finish()
+    if r.failed { return Result.Err(r.problem.clone()) }
+    return Result.Ok(out)
+}
+
+fn readTracesJson(body: *String, limits: *Limits) -> Result<ExportTraceServiceRequest, Problem> {
+    local out = create<ExportTraceServiceRequest>()
+    local r = JsonReader(body, limits)
+    readTracesRequest(&r, &out)
     r.finish()
     if r.failed { return Result.Err(r.problem.clone()) }
     return Result.Ok(out)

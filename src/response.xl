@@ -20,6 +20,17 @@ class ExportLogsServiceResponse {
     @field(1) partialSuccess: Option<ExportLogsPartialSuccess>
 }
 
+@ulak(package = "opentelemetry.proto.collector.trace.v1")
+class ExportTracePartialSuccess {
+    @field(1) rejectedSpans: i64
+    @field(2) errorMessage: String
+}
+
+@ulak(package = "opentelemetry.proto.collector.trace.v1")
+class ExportTraceServiceResponse {
+    @field(1) partialSuccess: Option<ExportTracePartialSuccess>
+}
+
 @ulak(package = "google.protobuf")
 class Any {
     @field(1) typeUrl: String
@@ -66,12 +77,30 @@ export fn partialLogsBody(encoding: Encoding, rejected: u32, message: *String) -
         answer.partialSuccess = Option.Some(part)
         return protoEncode(&answer)
     }
+    return partialJson("rejectedLogRecords", rejected, &text)
+}
+
+/// The same for `/v1/traces`, where `rejected` counts spans.
+export fn partialTracesBody(encoding: Encoding, rejected: u32, message: *String) -> String {
+    local text = sendable(message)
+    if encoding == Encoding.Protobuf {
+        local part = ExportTracePartialSuccess()
+        part.rejectedSpans = rejected as i64
+        part.errorMessage = text
+        local answer = ExportTraceServiceResponse()
+        answer.partialSuccess = Option.Some(part)
+        return protoEncode(&answer)
+    }
+    return partialJson("rejectedSpans", rejected, &text)
+}
+
+fn partialJson(counter: str, rejected: u32, text: *String) -> String {
     local w = JsonWriter()
     w.beginObject()
     w.key("partialSuccess")
     w.beginObject()
     if rejected > 0 {
-        w.key("rejectedLogRecords")
+        w.key(counter)
         w.valueString(toString(rejected).asStr())
     }
     w.key("errorMessage")
@@ -86,6 +115,8 @@ export fn partialLogsBody(encoding: Encoding, rejected: u32, message: *String) -
     assert!(partialLogsBody(Encoding.Json, 3, &why).equals("{\"partialSuccess\":{\"rejectedLogRecords\":\"3\",\"errorMessage\":\"too \\\"old\\\"\"}}"))
     assert!(partialLogsBody(Encoding.Json, 0, &why).equals("{\"partialSuccess\":{\"errorMessage\":\"too \\\"old\\\"\"}}"))
     assert!(partialLogsBody(Encoding.Protobuf, 3, &String("no")).equals("\x0a\x06\x08\x03\x12\x02no"))
+    assert!(partialTracesBody(Encoding.Json, 2, &String("x")).equals("{\"partialSuccess\":{\"rejectedSpans\":\"2\",\"errorMessage\":\"x\"}}"))
+    assert!(partialTracesBody(Encoding.Protobuf, 3, &String("no")).equals("\x0a\x06\x08\x03\x12\x02no"))
     assert!(acceptedBody(Encoding.Json).equals("{}") && acceptedBody(Encoding.Protobuf).length() == 0)
 }
 

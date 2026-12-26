@@ -5,6 +5,7 @@ from "std/encoding/utf8" import utf8Valid, utf8Decode
 from "std/str" import fromParts
 from "common" import Value, KeyValue
 from "logs" import ExportLogsServiceRequest, LogRecord
+from "traces" import ExportTraceServiceRequest, Span
 
 const REPLACEMENT = "\xef\xbf\xbd"
 
@@ -19,6 +20,40 @@ export fn cleanLogs(logs: *ExportLogsServiceRequest) {
             cleanText(&s.schemaUrl)
             for record in s.logRecords { cleanRecord(record) }
         }
+    }
+}
+
+export fn cleanTraces(traces: *ExportTraceServiceRequest) {
+    for r in traces.resourceSpans {
+        cleanAttributes(&r.resource.attributes)
+        cleanText(&r.schemaUrl)
+        for s in r.scopeSpans {
+            cleanText(&s.scope.name)
+            cleanText(&s.scope.version)
+            cleanAttributes(&s.scope.attributes)
+            cleanText(&s.schemaUrl)
+            for span in s.spans { cleanSpan(span) }
+        }
+    }
+}
+
+fn cleanSpan(span: *Span) {
+    cleanId(&span.traceId, 16)
+    cleanId(&span.spanId, 8)
+    cleanId(&span.parentSpanId, 8)
+    cleanText(&span.traceState)
+    cleanText(&span.name)
+    cleanAttributes(&span.attributes)
+    cleanText(&span.status.message)
+    for event in span.events {
+        cleanText(&event.name)
+        cleanAttributes(&event.attributes)
+    }
+    for link in span.links {
+        cleanId(&link.traceId, 16)
+        cleanId(&link.spanId, 8)
+        cleanText(&link.traceState)
+        cleanAttributes(&link.attributes)
     }
 }
 
