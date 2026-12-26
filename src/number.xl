@@ -88,14 +88,25 @@ export fn parseWhole(s: *String) -> Option<Whole> {
     return Option.Some(Whole { negative: p.negative, size: size })
 }
 
-/// The number `s` stands for, with `NaN`, `Infinity` and `-Infinity`. None when it is no number or too large for an f64.
+/// The longest number that is read. An f64 needs 24 characters.
+const MAX_DOUBLE_TEXT: usize = 1024
+
+/// The number `s` stands for, with `NaN`, `Infinity` and `-Infinity`. None when it is no number, too large for an f64 or longer than
+/// `MAX_DOUBLE_TEXT`.
 export fn parseDouble(s: *String) -> Option<f64> {
     local v: f64 = 0.0
     local huge: f64 = 1.0e308
     if s.equals("NaN") { return Option.Some((huge * 10.0) - (huge * 10.0)) }
     if s.equals("Infinity") { return Option.Some(huge * 10.0) }
     if s.equals("-Infinity") { return Option.Some(huge * -10.0) }
-    if split(s).isNone() || !toF64(s, &v) || v - v != 0.0 { return Option.None }
+    if s.length() > MAX_DOUBLE_TEXT { return Option.None }
+    local p = split(s)?
+    // toF64 takes as long as the exponent is large, so a number far outside the range of an f64 does not reach it.
+    local first = p.digits
+    while first < p.exponent && (s.at(first) == b'0' || s.at(first) == b'.') { first++ }
+    local power = exponentOf(s, &p) + (p.dot as i64 - first as i64)
+    if first == p.exponent || power < -400 { return Option.Some(p.negative ? -0.0 : 0.0) }
+    if power > 400 || !toF64(s, &v) || v - v != 0.0 { return Option.None }
     return Option.Some(v)
 }
 
@@ -127,6 +138,8 @@ fn whole(s: str) -> i64 {
     assert!(parseDouble(&String("Infinity")).unwrap() > 1.0e308 && parseDouble(&String("-Infinity")).unwrap() < -1.0e308)
     local nan = parseDouble(&String("NaN")).unwrap()
     assert!(nan != nan)
-    for s in ["", "inf", "nan", "1e999", "1.", "--1"] { assert!(parseDouble(&String(*s)).isNone()) }
+    for s in ["", "inf", "nan", "1e999", "1e999999999999", "1.", "--1"] { assert!(parseDouble(&String(*s)).isNone()) }
+    assert!(parseDouble(&String("1e-999999999999")).unwrap() == 0.0 && parseDouble(&String("0e999999999999")).unwrap() == 0.0)
+    assert!(parseDouble(&String("0.000001e6")).unwrap() == 1.0 && parseDouble(&String("100e-402")).unwrap() == 0.0)
 }
 #endif

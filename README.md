@@ -4,7 +4,7 @@ Reads [OpenTelemetry](https://opentelemetry.io/docs/specs/otlp/) data (OTLP) sen
 [xlang](https://github.com/hasirciogluhq/xlang).
 
 It is the part of a telemetry server between the HTTP body and the store: bytes in, typed records out, and the bodies of the answers the
-specification asks for. It knows no HTTP library. Logs and traces work; metrics are not built yet.
+specification asks for. It knows no HTTP library. Logs, traces and metrics work.
 
 ## Install
 
@@ -60,6 +60,34 @@ fn printSpans(body: *String) {
 }
 ```
 
+`/v1/metrics` is the same with `readMetrics`, which gives an `ExportMetricsServiceRequest`. All five kinds of data are read: gauge,
+sum, histogram, exponential histogram and summary.
+
+```xlang
+from "std" import String, Result, println
+from "github.com/hasirciogluhq/xl-otlp" import Encoding, readMetrics, MetricData
+
+fn printMetrics(body: *String) {
+    switch readMetrics(body, Encoding.Json) {
+        case Result.Err(p) { println("{}", &p.text()) }
+        case Result.Ok(metrics) {
+            for r in metrics.resourceMetrics {
+                for s in r.scopeMetrics {
+                    for m in s.metrics {
+                        switch m.data {
+                            case MetricData.Gauge(g) {
+                                for p in g.dataPoints { println("{} {}", &m.name, p.value.toF64().unwrapOr(0.0)) }
+                            }
+                            default { println("{}: {} points", &m.name, m.pointCount()) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 [examples/show.xl](examples/show.xl) prints the records of a file.
 
 | | |
@@ -69,10 +97,12 @@ fn printSpans(body: *String) {
 | `readLogs(&body, encoding) -> Result<ExportLogsServiceRequest, Problem>` | the records of a request, already without its gzip |
 | `readLogsWithin(&body, encoding, &limits)` | the same with your own `Limits` for size (64 MiB), depth (100 messages) and number of elements |
 | `readTraces(&body, encoding)`, `readTracesWithin(..)` | the same two for `/v1/traces` |
+| `readMetrics(&body, encoding)`, `readMetricsWithin(..)` | the same two for `/v1/metrics` |
 | `attribute(&attributes, "service.name") -> *Value` | the value of an attribute, `nil` without one |
 | `acceptedBody(encoding)` | the body for 200 |
 | `partialLogsBody(encoding, rejected, &message)` | the body for 200 when some records were not taken |
 | `partialTracesBody(encoding, rejected, &message)` | the same when some spans were not taken |
+| `partialMetricsBody(encoding, rejected, &message)` | the same when some data points were not taken |
 | `badRequestBody(encoding, &problem)` | the body for 400, with the place of the problem |
 | `failureBody(encoding, &message)` | the body for any other 4xx or 5xx |
 
@@ -89,10 +119,12 @@ also has `time()`, which is when it happened or else when it was seen, and `leve
 - An `intValue` in JSON that does not fit an `i64` becomes a `Double`. The JavaScript SDK sends 1e21 this way, and one attribute should
   not cost the whole request.
 - Everything else that breaks the rules of the encoding gives a `Problem` with the path (`resourceLogs[0].scopeLogs[0].logRecords[3]`).
+- A number with a fraction longer than 1024 characters is refused. One with an exponent far outside the range of an f64 is 0 or refused
+  without being converted, which would take as long as the exponent is large.
 
 ## Not built
 
-- Metrics and profiles.
+- Profiles.
 - `Span.type`, still in development in the specification, is ignored.
 - gRPC, and writing requests: this is the side of the server.
 - The references into a string table (`*_strindex`), which only profiles use, are ignored without a warning.

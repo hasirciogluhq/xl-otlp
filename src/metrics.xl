@@ -1,0 +1,231 @@
+// The messages of the metrics signal
+// (https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/metrics/v1/metrics.proto).
+from "std" import String, Vec, Option, assert
+from "github.com/hasirciogluhq/xl-ulak" import ulak
+from "common" import KeyValue, InstrumentationScope, Resource
+
+/// Whether a sum or a histogram counts since the start of its stream, or since the point before.
+export enum Temporality: u8 { Unspecified, Delta, Cumulative }
+
+/// The bit of `flags` that says a point has no value: the series ended or was not measured.
+export const NO_RECORDED_VALUE: u32 = 1
+
+/// The number of a point or of an exemplar. `None` is a point without one.
+@ulak(fixed = "Int")
+export enum Number {
+    None
+    Double(f64)
+    Int(i64)
+}
+
+impl Number {
+    fn toF64(self: *Number) -> Option<f64> {
+        switch *self {
+            case Number.None { return Option.None }
+            case Number.Double(x) { return Option.Some(x) }
+            case Number.Int(n) { return Option.Some(n as f64) }
+        }
+    }
+}
+
+/// One measurement kept as an example of a point, often with the trace it was made in.
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Exemplar {
+    @oneof(3, 6) value: Number
+    @field(7) filteredAttributes: Vec<KeyValue>
+    @field(2, fixed) timeUnixNano: u64
+    /// 8 bytes, or empty.
+    @field(4, bytes) spanId: String
+    /// 16 bytes, or empty.
+    @field(5, bytes) traceId: String
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class NumberDataPoint {
+    @field(7) attributes: Vec<KeyValue>
+    @field(2, fixed) startTimeUnixNano: u64
+    @field(3, fixed) timeUnixNano: u64
+    @oneof(4, 6) value: Number
+    @field(5) exemplars: Vec<Exemplar>
+    @field(8) flags: u32
+
+    fn recorded(self) -> bool { return (self.flags & NO_RECORDED_VALUE) == 0 }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class HistogramDataPoint {
+    @field(9) attributes: Vec<KeyValue>
+    @field(2, fixed) startTimeUnixNano: u64
+    @field(3, fixed) timeUnixNano: u64
+    @field(4, fixed) count: u64
+    @field(5) sum: Option<f64>
+    /// One more than `explicitBounds`, or both empty.
+    @field(6, fixed) bucketCounts: Vec<u64>
+    /// The upper bounds, which belong to their bucket; the last bucket has none.
+    @field(7) explicitBounds: Vec<f64>
+    @field(8) exemplars: Vec<Exemplar>
+    @field(10) flags: u32
+    @field(11) min: Option<f64>
+    @field(12) max: Option<f64>
+
+    fn recorded(self) -> bool { return (self.flags & NO_RECORDED_VALUE) == 0 }
+}
+
+/// The buckets of one sign of an exponential histogram: bucket `offset + i` holds the values above `base^(offset + i)` up to
+/// `base^(offset + i + 1)`, where `base` is `2^(2^-scale)`.
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Buckets {
+    @field(1, zigzag) offset: i32
+    @field(2) bucketCounts: Vec<u64>
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class ExponentialHistogramDataPoint {
+    @field(1) attributes: Vec<KeyValue>
+    @field(2, fixed) startTimeUnixNano: u64
+    @field(3, fixed) timeUnixNano: u64
+    @field(4, fixed) count: u64
+    @field(5) sum: Option<f64>
+    @field(6, zigzag) scale: i32
+    @field(7, fixed) zeroCount: u64
+    @field(8) positive: Buckets
+    @field(9) negative: Buckets
+    @field(10) flags: u32
+    @field(11) exemplars: Vec<Exemplar>
+    @field(12) min: Option<f64>
+    @field(13) max: Option<f64>
+    @field(14) zeroThreshold: f64
+
+    fn recorded(self) -> bool { return (self.flags & NO_RECORDED_VALUE) == 0 }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class ValueAtQuantile {
+    @field(1) quantile: f64
+    @field(2) value: f64
+}
+
+/// Quantiles the sender worked out itself. They cannot be merged with those of another point.
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class SummaryDataPoint {
+    @field(7) attributes: Vec<KeyValue>
+    @field(2, fixed) startTimeUnixNano: u64
+    @field(3, fixed) timeUnixNano: u64
+    @field(4, fixed) count: u64
+    @field(5) sum: f64
+    @field(6) quantileValues: Vec<ValueAtQuantile>
+    @field(8) flags: u32
+
+    fn recorded(self) -> bool { return (self.flags & NO_RECORDED_VALUE) == 0 }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Gauge {
+    @field(1) dataPoints: Vec<NumberDataPoint>
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Sum {
+    @field(1) dataPoints: Vec<NumberDataPoint>
+    /// The number that was sent; `temporality()` gives the enum.
+    @field(2) aggregationTemporality: i32
+    @field(3) isMonotonic: bool
+
+    fn temporality(self) -> Temporality { return temporalityOf(self.aggregationTemporality) }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Histogram {
+    @field(1) dataPoints: Vec<HistogramDataPoint>
+    @field(2) aggregationTemporality: i32
+
+    fn temporality(self) -> Temporality { return temporalityOf(self.aggregationTemporality) }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class ExponentialHistogram {
+    @field(1) dataPoints: Vec<ExponentialHistogramDataPoint>
+    @field(2) aggregationTemporality: i32
+
+    fn temporality(self) -> Temporality { return temporalityOf(self.aggregationTemporality) }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Summary {
+    @field(1) dataPoints: Vec<SummaryDataPoint>
+}
+
+fn temporalityOf(number: i32) -> Temporality {
+    switch number {
+        case 1 { return Temporality.Delta }
+        case 2 { return Temporality.Cumulative }
+        default { return Temporality.Unspecified }
+    }
+}
+
+@test fn numbersOfATemporality() {
+    assert!(temporalityOf(1) == Temporality.Delta && temporalityOf(2) == Temporality.Cumulative)
+    assert!(temporalityOf(0) == Temporality.Unspecified && temporalityOf(3) == Temporality.Unspecified)
+}
+
+/// The points of a metric, of one kind. `None` for a metric without data or of a kind this version does not know.
+@ulak
+export enum MetricData {
+    None
+    Gauge(Gauge)
+    Sum(Sum)
+    Histogram(Histogram)
+    ExponentialHistogram(ExponentialHistogram)
+    Summary(Summary)
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class Metric {
+    @field(1, bytes) name: String
+    @field(2, bytes) description: String
+    @field(3, bytes) unit: String
+    @oneof(5, 7, 9, 10, 11) data: MetricData
+    @field(12) metadata: Vec<KeyValue>
+
+    fn pointCount(self) -> usize {
+        switch self.data {
+            case MetricData.None { return 0 }
+            case MetricData.Gauge(g) { return g.dataPoints.length() }
+            case MetricData.Sum(s) { return s.dataPoints.length() }
+            case MetricData.Histogram(h) { return h.dataPoints.length() }
+            case MetricData.ExponentialHistogram(h) { return h.dataPoints.length() }
+            case MetricData.Summary(s) { return s.dataPoints.length() }
+        }
+    }
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class ScopeMetrics {
+    @field(1) scope: InstrumentationScope
+    @field(2) metrics: Vec<Metric>
+    @field(3, bytes) schemaUrl: String
+}
+
+@ulak(package = "opentelemetry.proto.metrics.v1")
+export class ResourceMetrics {
+    @field(1) resource: Resource
+    @field(2) scopeMetrics: Vec<ScopeMetrics>
+    @field(3, bytes) schemaUrl: String
+}
+
+/// The body of a request to `/v1/metrics`.
+@ulak(package = "opentelemetry.proto.collector.metrics.v1")
+export class ExportMetricsServiceRequest {
+    @field(1) resourceMetrics: Vec<ResourceMetrics>
+
+    /// The number of data points of all metrics.
+    fn pointCount(self) -> usize {
+        local n: usize = 0
+        for r in self.resourceMetrics {
+            for s in r.scopeMetrics {
+                for m in s.metrics { n += m.pointCount() }
+            }
+        }
+        return n
+    }
+}

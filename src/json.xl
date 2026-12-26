@@ -3,6 +3,8 @@
 from "std" import String, Vec, Option, format
 from "github.com/hasirciogluhq/xl-ulak" import create, UlakMessage
 from "common" import Value, AnyValue, ArrayValue, KeyValueList, KeyValue, InstrumentationScope, Resource
+from "metrics" import ExportMetricsServiceRequest, ResourceMetrics, ScopeMetrics, Metric, MetricData, Gauge, Sum, Histogram, ExponentialHistogram, Summary
+from "metrics" import NumberDataPoint, HistogramDataPoint, ExponentialHistogramDataPoint, SummaryDataPoint, ValueAtQuantile, Buckets, Exemplar, Number
 from "logs" import ExportLogsServiceRequest, ResourceLogs, ScopeLogs, LogRecord
 from "number" import parseWhole
 from "reader" import JsonReader
@@ -20,6 +22,14 @@ export fn readTracesRequest(r: *JsonReader, out: *ExportTraceServiceRequest) {
     if !r.object() { return }
     while r.member() {
         if r.key == "resourceSpans" { readList(r, &out.resourceSpans, readResourceSpans, "resourceSpans") }
+        else { r.skip() }
+    }
+}
+
+export fn readMetricsRequest(r: *JsonReader, out: *ExportMetricsServiceRequest) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resourceMetrics" { readList(r, &out.resourceMetrics, readResourceMetrics, "resourceMetrics") }
         else { r.skip() }
     }
 }
@@ -235,6 +245,238 @@ fn readLink(r: *JsonReader, out: *SpanLink) {
         else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
         else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
         else if r.key == "flags" { out.flags = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readResourceMetrics(r: *JsonReader, out: *ResourceMetrics) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resource" { readResource(r, &out.resource) }
+        else if r.key == "scopeMetrics" { readList(r, &out.scopeMetrics, readScopeMetrics, "scopeMetrics") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readScopeMetrics(r: *JsonReader, out: *ScopeMetrics) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "scope" { readScope(r, &out.scope) }
+        else if r.key == "metrics" { readList(r, &out.metrics, readMetric, "metrics") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readMetric(r: *JsonReader, out: *Metric) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "name" { r.text(&out.name) }
+        else if r.key == "description" { r.text(&out.description) }
+        else if r.key == "unit" { r.text(&out.unit) }
+        else if r.key == "metadata" { readList(r, &out.metadata, readKeyValue, "metadata") }
+        // null is a member that was not sent.
+        else if r.key == "gauge" { if !r.word("null") { out.data = readGauge(r) } }
+        else if r.key == "sum" { if !r.word("null") { out.data = readSum(r) } }
+        else if r.key == "histogram" { if !r.word("null") { out.data = readHistogram(r) } }
+        else if r.key == "exponentialHistogram" { if !r.word("null") { out.data = readExponential(r) } }
+        else if r.key == "summary" { if !r.word("null") { out.data = readSummary(r) } }
+        else { r.skip() }
+    }
+}
+
+fn readGauge(r: *JsonReader) -> MetricData {
+    local out = create<Gauge>()
+    if r.object() {
+        while r.member() {
+            if r.key == "dataPoints" { readList(r, &out.dataPoints, readNumberPoint, "gauge.dataPoints") } else { r.skip() }
+        }
+    }
+    return MetricData.Gauge(out)
+}
+
+fn readSum(r: *JsonReader) -> MetricData {
+    local out = create<Sum>()
+    if r.object() {
+        while r.member() {
+            if r.key == "dataPoints" { readList(r, &out.dataPoints, readNumberPoint, "sum.dataPoints") }
+            else if r.key == "aggregationTemporality" { out.aggregationTemporality = r.i32() }
+            else if r.key == "isMonotonic" { out.isMonotonic = r.bool() }
+            else { r.skip() }
+        }
+    }
+    return MetricData.Sum(out)
+}
+
+fn readHistogram(r: *JsonReader) -> MetricData {
+    local out = create<Histogram>()
+    if r.object() {
+        while r.member() {
+            if r.key == "dataPoints" { readList(r, &out.dataPoints, readHistogramPoint, "histogram.dataPoints") }
+            else if r.key == "aggregationTemporality" { out.aggregationTemporality = r.i32() }
+            else { r.skip() }
+        }
+    }
+    return MetricData.Histogram(out)
+}
+
+fn readExponential(r: *JsonReader) -> MetricData {
+    local out = create<ExponentialHistogram>()
+    if r.object() {
+        while r.member() {
+            if r.key == "dataPoints" { readList(r, &out.dataPoints, readExponentialPoint, "exponentialHistogram.dataPoints") }
+            else if r.key == "aggregationTemporality" { out.aggregationTemporality = r.i32() }
+            else { r.skip() }
+        }
+    }
+    return MetricData.ExponentialHistogram(out)
+}
+
+fn readSummary(r: *JsonReader) -> MetricData {
+    local out = create<Summary>()
+    if r.object() {
+        while r.member() {
+            if r.key == "dataPoints" { readList(r, &out.dataPoints, readSummaryPoint, "summary.dataPoints") } else { r.skip() }
+        }
+    }
+    return MetricData.Summary(out)
+}
+
+/// An `asInt`, which has to fit an i64.
+fn wholeNumber(r: *JsonReader) -> i64 {
+    local text = r.number()
+    if r.failed { return 0 }
+    switch parseWhole(&text) {
+        case Option.Some(w) {
+            switch w.toI64() {
+                case Option.Some(v) { return v }
+                case Option.None { }
+            }
+        }
+        case Option.None { }
+    }
+    r.outOfRange()
+    return 0
+}
+
+fn real(r: *JsonReader) -> f64 {
+    if r.word("null") { return 0.0 }
+    local text = r.number()
+    return r.double(&text)
+}
+
+fn optionalReal(r: *JsonReader) -> Option<f64> {
+    if r.word("null") { return Option.None }
+    return Option.Some(real(r))
+}
+
+fn readCounts(r: *JsonReader, out: *Vec<u64>) {
+    out.clear()
+    if !r.list() { return }
+    while r.item() { out.push(r.u64()) }
+}
+
+fn readBounds(r: *JsonReader, out: *Vec<f64>) {
+    out.clear()
+    if !r.list() { return }
+    while r.item() { out.push(real(r)) }
+}
+
+fn readNumberPoint(r: *JsonReader, out: *NumberDataPoint) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "startTimeUnixNano" { out.startTimeUnixNano = r.u64() }
+        else if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "asDouble" { if !r.word("null") { out.value = Number.Double(real(r)) } }
+        else if r.key == "asInt" { if !r.word("null") { out.value = Number.Int(wholeNumber(r)) } }
+        else if r.key == "exemplars" { readList(r, &out.exemplars, readExemplar, "exemplars") }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readHistogramPoint(r: *JsonReader, out: *HistogramDataPoint) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "startTimeUnixNano" { out.startTimeUnixNano = r.u64() }
+        else if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "count" { out.count = r.u64() }
+        else if r.key == "sum" { out.sum = optionalReal(r) }
+        else if r.key == "bucketCounts" { readCounts(r, &out.bucketCounts) }
+        else if r.key == "explicitBounds" { readBounds(r, &out.explicitBounds) }
+        else if r.key == "exemplars" { readList(r, &out.exemplars, readExemplar, "exemplars") }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else if r.key == "min" { out.min = optionalReal(r) }
+        else if r.key == "max" { out.max = optionalReal(r) }
+        else { r.skip() }
+    }
+}
+
+fn readExponentialPoint(r: *JsonReader, out: *ExponentialHistogramDataPoint) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "startTimeUnixNano" { out.startTimeUnixNano = r.u64() }
+        else if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "count" { out.count = r.u64() }
+        else if r.key == "sum" { out.sum = optionalReal(r) }
+        else if r.key == "scale" { out.scale = r.i32() }
+        else if r.key == "zeroCount" { out.zeroCount = r.u64() }
+        else if r.key == "positive" { readBuckets(r, &out.positive) }
+        else if r.key == "negative" { readBuckets(r, &out.negative) }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else if r.key == "exemplars" { readList(r, &out.exemplars, readExemplar, "exemplars") }
+        else if r.key == "min" { out.min = optionalReal(r) }
+        else if r.key == "max" { out.max = optionalReal(r) }
+        else if r.key == "zeroThreshold" { out.zeroThreshold = real(r) }
+        else { r.skip() }
+    }
+}
+
+fn readBuckets(r: *JsonReader, out: *Buckets) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "offset" { out.offset = r.i32() }
+        else if r.key == "bucketCounts" { readCounts(r, &out.bucketCounts) }
+        else { r.skip() }
+    }
+}
+
+fn readSummaryPoint(r: *JsonReader, out: *SummaryDataPoint) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "startTimeUnixNano" { out.startTimeUnixNano = r.u64() }
+        else if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "count" { out.count = r.u64() }
+        else if r.key == "sum" { out.sum = real(r) }
+        else if r.key == "quantileValues" { readList(r, &out.quantileValues, readQuantile, "quantileValues") }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readQuantile(r: *JsonReader, out: *ValueAtQuantile) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "quantile" { out.quantile = real(r) }
+        else if r.key == "value" { out.value = real(r) }
+        else { r.skip() }
+    }
+}
+
+fn readExemplar(r: *JsonReader, out: *Exemplar) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "filteredAttributes" { readList(r, &out.filteredAttributes, readKeyValue, "filteredAttributes") }
+        else if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "asDouble" { if !r.word("null") { out.value = Number.Double(real(r)) } }
+        else if r.key == "asInt" { if !r.word("null") { out.value = Number.Int(wholeNumber(r)) } }
+        else if r.key == "spanId" { r.id(&out.spanId) }
+        else if r.key == "traceId" { r.id(&out.traceId) }
         else { r.skip() }
     }
 }

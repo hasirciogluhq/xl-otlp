@@ -5,6 +5,7 @@ from "std/encoding/utf8" import utf8Valid, utf8Decode
 from "std/str" import fromParts
 from "common" import Value, KeyValue
 from "logs" import ExportLogsServiceRequest, LogRecord
+from "metrics" import ExportMetricsServiceRequest, Metric, MetricData, NumberDataPoint, Exemplar
 from "traces" import ExportTraceServiceRequest, Span
 
 const REPLACEMENT = "\xef\xbf\xbd"
@@ -34,6 +35,58 @@ export fn cleanTraces(traces: *ExportTraceServiceRequest) {
             cleanText(&s.schemaUrl)
             for span in s.spans { cleanSpan(span) }
         }
+    }
+}
+
+export fn cleanMetrics(metrics: *ExportMetricsServiceRequest) {
+    for r in metrics.resourceMetrics {
+        cleanAttributes(&r.resource.attributes)
+        cleanText(&r.schemaUrl)
+        for s in r.scopeMetrics {
+            cleanText(&s.scope.name)
+            cleanText(&s.scope.version)
+            cleanAttributes(&s.scope.attributes)
+            cleanText(&s.schemaUrl)
+            for metric in s.metrics { cleanMetric(metric) }
+        }
+    }
+}
+
+fn cleanMetric(metric: *Metric) {
+    cleanText(&metric.name)
+    cleanText(&metric.description)
+    cleanText(&metric.unit)
+    cleanAttributes(&metric.metadata)
+    switch metric.data {
+        case MetricData.None { }
+        case MetricData.Gauge(g) { for p in g.dataPoints { cleanNumberPoint(p) } }
+        case MetricData.Sum(s) { for p in s.dataPoints { cleanNumberPoint(p) } }
+        case MetricData.Histogram(h) {
+            for p in h.dataPoints {
+                cleanAttributes(&p.attributes)
+                cleanExemplars(&p.exemplars)
+            }
+        }
+        case MetricData.ExponentialHistogram(h) {
+            for p in h.dataPoints {
+                cleanAttributes(&p.attributes)
+                cleanExemplars(&p.exemplars)
+            }
+        }
+        case MetricData.Summary(s) { for p in s.dataPoints { cleanAttributes(&p.attributes) } }
+    }
+}
+
+fn cleanNumberPoint(point: *NumberDataPoint) {
+    cleanAttributes(&point.attributes)
+    cleanExemplars(&point.exemplars)
+}
+
+fn cleanExemplars(exemplars: *Vec<Exemplar>) {
+    for e in *exemplars {
+        cleanAttributes(&e.filteredAttributes)
+        cleanId(&e.spanId, 8)
+        cleanId(&e.traceId, 16)
     }
 }
 

@@ -10,7 +10,7 @@ Reads OpenTelemetry data (OTLP) in its Protobuf and JSON encodings, for the xlan
 
 ## Layout
 
-- `src/common.xl`, `src/logs.xl` and `src/traces.xl` hold the messages, with the field numbers of
+- `src/common.xl`, `src/logs.xl`, `src/traces.xl` and `src/metrics.xl` hold the messages, with the field numbers of
   [opentelemetry-proto](https://github.com/open-telemetry/opentelemetry-proto). A new signal gets a file like `logs.xl`.
 - Protobuf is read by xl-proto. `src/reader.xl` knows JSON, `src/json.xl` which member goes into which field, `src/number.xl` numbers.
 - `src/clean.xl` is what OTLP asks of a receiver after decoding, for both encodings. `src/request.xl` puts the parts together.
