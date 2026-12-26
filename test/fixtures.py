@@ -1,8 +1,8 @@
-"""Makes test/data/*.pb and random.json with the official Protobuf messages of OpenTelemetry; run it again when a file there changes.
+"""Makes test/data/*.pb, random.json and spans.json with the official Protobuf messages of OpenTelemetry; run it again when a file there changes.
 
     pip install opentelemetry-proto && python3 test/fixtures.py
 
-logs.json and events.json are the examples of https://github.com/open-telemetry/opentelemetry-proto (Apache 2.0), unchanged.
+logs.json, events.json and trace.json are the examples of https://github.com/open-telemetry/opentelemetry-proto (Apache 2.0), unchanged.
 """
 import base64
 import json
@@ -12,6 +12,7 @@ import random
 
 from google.protobuf import json_format
 from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import ExportLogsServiceRequest
+from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
 
 DATA = pathlib.Path(__file__).parent / "data"
 TEXTS = ["", "a", "çay ☕", "😀 \"quoted\" \\ / \n\t\r\b\f\x01", "x" * 200, "\u2028é"]
@@ -24,7 +25,7 @@ def swap_ids(node, change):
             swap_ids(v, change)
     if isinstance(node, dict):
         for k, v in node.items():
-            if k in ("traceId", "spanId"):
+            if k in ("traceId", "spanId", "parentSpanId"):
                 node[k] = change(v)
             else:
                 swap_ids(v, change)
@@ -94,18 +95,67 @@ def random_request():
     return request
 
 
-def main():
-    random.seed(1)
-    request = random_request()
+def random_traces():
+    request = ExportTraceServiceRequest()
+    for _ in range(3):
+        r = request.resource_spans.add(schema_url=random.choice(TEXTS))
+        fill_attributes(r.resource.attributes, 0)
+        for _ in range(2):
+            s = r.scope_spans.add(schema_url=random.choice(TEXTS))
+            s.scope.name = random.choice(TEXTS[1:])
+            fill_attributes(s.scope.attributes, 0)
+            for _ in range(6):
+                span = s.spans.add(
+                    trace_id=random.randbytes(16),
+                    span_id=random.randbytes(8),
+                    parent_span_id=random.choice([b"", random.randbytes(8)]),
+                    trace_state=random.choice(TEXTS),
+                    name=random.choice(TEXTS),
+                    kind=random.randrange(6),
+                    start_time_unix_nano=random.getrandbits(61),
+                    end_time_unix_nano=random.getrandbits(61),
+                    dropped_attributes_count=random.getrandbits(3),
+                    dropped_events_count=random.getrandbits(3),
+                    dropped_links_count=random.getrandbits(3),
+                    flags=random.choice([0, 1, 0x300, 2**32 - 1]),
+                )
+                fill_attributes(span.attributes, 0)
+                for _ in range(random.randrange(3)):
+                    event = span.events.add(time_unix_nano=random.getrandbits(61), name=random.choice(TEXTS),
+                                            dropped_attributes_count=random.getrandbits(3))
+                    fill_attributes(event.attributes, 0)
+                for _ in range(random.randrange(3)):
+                    link = span.links.add(trace_id=random.randbytes(16), span_id=random.randbytes(8),
+                                          trace_state=random.choice(TEXTS), flags=random.choice([0, 1, 0x100]))
+                    fill_attributes(link.attributes, 0)
+                # A status with nothing in it is the same as none, and only the official library keeps the difference.
+                code, message = random.randrange(3), random.choice(TEXTS)
+                if code or message:
+                    span.status.code = code
+                    span.status.message = message
+    return request
+
+
+def write(name, request):
     tree = json_format.MessageToDict(request, use_integers_for_enums=True)
     swap_ids(tree, to_hex)
-    (DATA / "random.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    (DATA / "random.pb").write_bytes(request.SerializeToString())
+    (DATA / f"{name}.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (DATA / f"{name}.pb").write_bytes(request.SerializeToString())
+
+
+def main():
+    random.seed(1)
+    write("random", random_request())
     for name in ("logs", "events"):
         tree = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
         swap_ids(tree, to_base64)
         request = json_format.ParseDict(tree, ExportLogsServiceRequest())
         (DATA / f"{name}.pb").write_bytes(request.SerializeToString())
+    tree = json.loads((DATA / "trace.json").read_text(encoding="utf-8"))
+    swap_ids(tree, to_base64)
+    (DATA / "trace.pb").write_bytes(json_format.ParseDict(tree, ExportTraceServiceRequest()).SerializeToString())
+    random.seed(2)
+    write("spans", random_traces())
 
 
 main()

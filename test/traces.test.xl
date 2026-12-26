@@ -1,0 +1,136 @@
+// The traces signal against bytes of the official Protobuf library (test/fixtures.py), and against broken input.
+from "std" import String, Result, Suite, T, suiteInit, test, suiteRun, expectEq, expectTrue, expectEqStr, fsReadAllString
+from "std" import threadStart, threadJoin
+from "github.com/hasirciogluhq/xl-proto" import protoEncode
+from "../src/index" import Encoding, readTraces, readTracesWithin, ExportTraceServiceRequest, Span, SpanKind, StatusCode, Problem
+from "../src/index" import ProblemKind, defaultLimits, badRequestBody
+
+fn data(name: str) -> String {
+    local path = String("test/data/")
+    path.append(name)
+    return fsReadAllString(path.cstr())
+}
+
+/// The span of a request that has one, written with these members.
+fn span(members: str) -> Span {
+    local s = String("{\"resourceSpans\":[{\"scopeSpans\":[{\"spans\":[{")
+    s.append(members)
+    s.append("}]}]}]}")
+    return readTraces(&s, Encoding.Json).unwrap().resourceSpans.get(0).scopeSpans.get(0).spans.pop()
+}
+
+fn problemOf(input: str) -> String {
+    switch readTraces(&String(input), Encoding.Json) {
+        case Result.Ok(v) { return String("ok") }
+        case Result.Err(p) { return p.text() }
+    }
+}
+
+/// Reading either file gives the message whose bytes the official library wrote.
+fn sameAsOfficial(t: *T, json: str, pb: str) {
+    local bytes = data(pb)
+    local fromJson = readTraces(&data(json), Encoding.Json).unwrap()
+    local fromBytes = readTraces(&bytes, Encoding.Protobuf).unwrap()
+    expectTrue(t, bytes.length() > 100)
+    expectTrue(t, protoEncode(&fromJson).equals(&bytes))
+    expectTrue(t, protoEncode(&fromBytes).equals(&bytes))
+}
+
+fn officialExample(t: *T) { sameAsOfficial(t, "trace.json", "trace.pb") }
+
+fn everyFieldOfASpan(t: *T) { sameAsOfficial(t, "spans.json", "spans.pb") }
+
+fn fieldsOfASpan(t: *T) {
+    local traces = readTraces(&data("trace.json"), Encoding.Json).unwrap()
+    expectEq(t, traces.spanCount() as i64, 1)
+    local s = traces.resourceSpans.get(0).scopeSpans.get(0).spans.get(0)
+    expectTrue(t, s.spanKind() == SpanKind.Server && s.status.kind() == StatusCode.Unset)
+    expectTrue(t, s.duration() == 1000000000)
+    expectTrue(t, s.traceId.length() == 16 && s.spanId.length() == 8 && s.parentSpanId.length() == 8)
+    expectTrue(t, span("\"startTimeUnixNano\":\"5\",\"endTimeUnixNano\":\"4\"").duration() == 0)
+}
+
+fn rulesOfTheJsonForm(t: *T) {
+    // An id that is not valid counts as missing; an unknown member and a snake_case name are passed over.
+    local s = span("\"traceId\":\"00000000000000000000000000000000\",\"parentSpanId\":\"ab\",\"span_id\":\"EEE19B7EC3C1B174\",\"new\":[1],\"status\":{\"code\":2,\"message\":\"a\xff\"},\"kind\":99")
+    expectTrue(t, s.traceId.length() == 0 && s.parentSpanId.length() == 0 && s.spanId.length() == 0)
+    expectTrue(t, s.status.kind() == StatusCode.Error && s.spanKind() == SpanKind.Unspecified && s.kind == 99)
+    expectEqStr(t, s.status.message.asStr(), "a\xef\xbf\xbd")
+    // Enums are numbers in OTLP.
+    expectEqStr(t, problemOf("{\"resourceSpans\":[{\"scopeSpans\":[{\"spans\":[{\"kind\":\"SPAN_KIND_SERVER\"}]}]}]}").asStr(),
+        "resourceSpans[0].scopeSpans[0].spans[0]: the number does not fit the type of the field")
+    expectEqStr(t, problemOf("{\"resourceSpans\":[{},{\"scopeSpans\":[{\"spans\":[{\"events\":[null]}]}]}]}").asStr(),
+        "resourceSpans[1].scopeSpans[0].spans[0].events[0]: an object is expected")
+}
+
+/// A span whose event has an attribute of lists inside lists, as many as `levels`.
+fn nested(levels: usize) -> String {
+    local s = String("{\"resourceSpans\":[{\"scopeSpans\":[{\"spans\":[{\"events\":[{\"attributes\":[{\"value\":")
+    s.append(String("{\"arrayValue\":{\"values\":[").repeat(levels))
+    s.append(String("]}}").repeat(levels))
+    s.append("}]}]}]}]}]}")
+    return s
+}
+
+fn limitsHold(t: *T) {
+    expectTrue(t, readTraces(&nested(40), Encoding.Json).isOk())
+    expectTrue(t, readTraces(&nested(100000), Encoding.Json).unwrapErr().kind == ProblemKind.LimitExceeded)
+    local limits = defaultLimits()
+    limits.items = 2
+    expectTrue(t, readTracesWithin(&data("spans.json"), Encoding.Json, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+    expectTrue(t, readTracesWithin(&data("spans.pb"), Encoding.Protobuf, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+}
+
+struct Deep { json: *String, pb: *String, spans: usize }
+
+fn readDeep(p: *void) {
+    local job = p as *Deep
+    job.spans = readTraces(job.json, Encoding.Json).unwrap().spanCount() + readTraces(job.pb, Encoding.Protobuf).unwrap().spanCount()
+}
+
+/// 256 KiB is the stack of a thread and of a fiber of xl-fiber.
+fn theDeepestBodyFitsASmallStack(t: *T) {
+    local levels: usize = 1
+    while readTraces(&nested(levels + 1), Encoding.Json).isOk() { levels++ }
+    local json = nested(levels)
+    local pb = protoEncode(&readTraces(&json, Encoding.Json).unwrap())
+    local job = Deep { json: &json, pb: &pb, spans: 0 }
+    threadJoin(threadStart(readDeep, &job as *void))
+    expectTrue(t, levels >= 40)
+    expectEq(t, job.spans as i64, 2)
+}
+
+/// Every beginning of a JSON body is refused, and no changed byte ends the program.
+fn brokenBodies(t: *T) {
+    local json = data("trace.json").trim()
+    for n in 0..json.length() { expectTrue(t, readTraces(&json.slice(0, n), Encoding.Json).isErr()) }
+    local pb = data("spans.pb")
+    local seed: u32 = 1
+    for round in 0..4000 {
+        local encoding = round % 2 == 0 ? Encoding.Json : Encoding.Protobuf
+        local bytes = encoding == Encoding.Json ? json.clone() : pb.clone()
+        for change in 0..3 {
+            seed = seed * 1664525 + 1013904223
+            local at = (seed >> 8) as usize % bytes.length()
+            seed = seed * 1664525 + 1013904223
+            bytes.ptr[at] = (seed >> 16) as u8
+        }
+        switch readTraces(&bytes, encoding) {
+            case Result.Ok(traces) { traces.spanCount() }
+            case Result.Err(p) { badRequestBody(encoding, &p) }
+        }
+    }
+}
+
+@entry fn main() -> i32 {
+    local s = Suite { }
+    suiteInit(&s)
+    test(&s, "official example", officialExample)
+    test(&s, "every field of a span", everyFieldOfASpan)
+    test(&s, "fields of a span", fieldsOfASpan)
+    test(&s, "rules of the JSON form", rulesOfTheJsonForm)
+    test(&s, "limits hold", limitsHold)
+    test(&s, "the deepest body fits a small stack", theDeepestBodyFitsASmallStack)
+    test(&s, "broken bodies", brokenBodies)
+    return suiteRun(&s)
+}

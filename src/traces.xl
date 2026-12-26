@@ -1,0 +1,124 @@
+// The messages of the traces signal
+// (https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/trace/v1/trace.proto).
+from "std" import String, Vec, assert
+from "github.com/hasirciogluhq/xl-ulak" import ulak
+from "common" import KeyValue, InstrumentationScope, Resource
+
+/// What a span is in its trace. `Unspecified` also stands for a number this version does not know.
+export enum SpanKind: u8 { Unspecified, Internal, Server, Client, Producer, Consumer }
+
+/// Whether the work of a span went well. `Unset` also stands for a number this version does not know.
+export enum StatusCode: u8 { Unset, Ok, Error }
+
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class Status {
+    @field(2, bytes) message: String
+    /// The number that was sent; `kind()` of `Status` gives the enum.
+    @field(3) code: i32
+
+    fn kind(self) -> StatusCode { return statusOf(self.code) }
+}
+
+/// Something that happened at one moment of a span, such as an exception.
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class SpanEvent {
+    @field(1, fixed) timeUnixNano: u64
+    @field(2, bytes) name: String
+    @field(3) attributes: Vec<KeyValue>
+    @field(4) droppedAttributesCount: u32
+}
+
+/// A span, of this trace or another, that this one is tied to without being its child.
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class SpanLink {
+    @field(1, bytes) traceId: String
+    @field(2, bytes) spanId: String
+    @field(3, bytes) traceState: String
+    @field(4) attributes: Vec<KeyValue>
+    @field(5) droppedAttributesCount: u32
+    @field(6, fixed) flags: u32
+}
+
+/// One operation of a trace.
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class Span {
+    /// 16 bytes; empty when what was sent is no valid id, and the span then belongs to no trace.
+    @field(1, bytes) traceId: String
+    /// 8 bytes; empty when what was sent is no valid id.
+    @field(2, bytes) spanId: String
+    @field(3, bytes) traceState: String
+    /// 8 bytes, or empty for the first span of a trace.
+    @field(4, bytes) parentSpanId: String
+    @field(5, bytes) name: String
+    /// The number that was sent; `spanKind()` gives the enum.
+    @field(6) kind: i32
+    @field(7, fixed) startTimeUnixNano: u64
+    @field(8, fixed) endTimeUnixNano: u64
+    @field(9) attributes: Vec<KeyValue>
+    @field(10) droppedAttributesCount: u32
+    @field(11) events: Vec<SpanEvent>
+    @field(12) droppedEventsCount: u32
+    @field(13) links: Vec<SpanLink>
+    @field(14) droppedLinksCount: u32
+    @field(15) status: Status
+    /// The low 8 bits are the trace flags of W3C Trace Context; 0x100 and 0x200 say whether the parent is in another process.
+    @field(16, fixed) flags: u32
+
+    fn spanKind(self) -> SpanKind { return kindOf(self.kind) }
+
+    /// In nanoseconds; 0 when the span ends before it starts.
+    fn duration(self) -> u64 { return self.endTimeUnixNano > self.startTimeUnixNano ? self.endTimeUnixNano - self.startTimeUnixNano : 0 }
+}
+
+fn kindOf(kind: i32) -> SpanKind {
+    switch kind {
+        case 1 { return SpanKind.Internal }
+        case 2 { return SpanKind.Server }
+        case 3 { return SpanKind.Client }
+        case 4 { return SpanKind.Producer }
+        case 5 { return SpanKind.Consumer }
+        default { return SpanKind.Unspecified }
+    }
+}
+
+fn statusOf(code: i32) -> StatusCode {
+    switch code {
+        case 1 { return StatusCode.Ok }
+        case 2 { return StatusCode.Error }
+        default { return StatusCode.Unset }
+    }
+}
+
+@test fn numbersOutsideTheEnumsAreTheFirstMember() {
+    assert!(kindOf(0) == SpanKind.Unspecified && kindOf(2) == SpanKind.Server && kindOf(5) == SpanKind.Consumer && kindOf(6) == SpanKind.Unspecified)
+    assert!(statusOf(1) == StatusCode.Ok && statusOf(2) == StatusCode.Error && statusOf(3) == StatusCode.Unset && statusOf(-1) == StatusCode.Unset)
+}
+
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class ScopeSpans {
+    @field(1) scope: InstrumentationScope
+    @field(2) spans: Vec<Span>
+    @field(3, bytes) schemaUrl: String
+}
+
+@ulak(package = "opentelemetry.proto.trace.v1")
+export class ResourceSpans {
+    @field(1) resource: Resource
+    @field(2) scopeSpans: Vec<ScopeSpans>
+    @field(3, bytes) schemaUrl: String
+}
+
+/// The body of a request to `/v1/traces`.
+@ulak(package = "opentelemetry.proto.collector.trace.v1")
+export class ExportTraceServiceRequest {
+    @field(1) resourceSpans: Vec<ResourceSpans>
+
+    /// The number of spans in all resources and scopes.
+    fn spanCount(self) -> usize {
+        local n: usize = 0
+        for r in self.resourceSpans {
+            for s in r.scopeSpans { n += s.spans.length() }
+        }
+        return n
+    }
+}
