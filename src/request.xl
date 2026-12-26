@@ -2,9 +2,10 @@
 from "std" import String, Option, Result, assert
 from "github.com/hasirciogluhq/xl-ulak" import create, Problem, Limits, defaultLimits
 from "github.com/hasirciogluhq/xl-proto" import protoDecodeWithin
-from "clean" import cleanLogs, cleanTraces
-from "json" import readLogsRequest, readTracesRequest
+from "clean" import cleanLogs, cleanMetrics, cleanTraces
+from "json" import readLogsRequest, readMetricsRequest, readTracesRequest
 from "logs" import ExportLogsServiceRequest
+from "metrics" import ExportMetricsServiceRequest
 from "reader" import JsonReader
 from "traces" import ExportTraceServiceRequest
 
@@ -53,6 +54,28 @@ export fn readTraces(body: *String, encoding: Encoding) -> Result<ExportTraceSer
 export fn readTracesWithin(body: *String, encoding: Encoding, limits: *Limits) -> Result<ExportTraceServiceRequest, Problem> {
     local out = (encoding == Encoding.Json ? readTracesJson(body, limits) : protoDecodeWithin<ExportTraceServiceRequest>(body, limits))?
     cleanTraces(&out)
+    return Result.Ok(out)
+}
+
+/// Reads the body of a request to `/v1/metrics`, already without its gzip.
+export fn readMetrics(body: *String, encoding: Encoding) -> Result<ExportMetricsServiceRequest, Problem> {
+    local limits = defaultLimits()
+    return readMetricsWithin(body, encoding, &limits)
+}
+
+/// The same with limits of your own.
+export fn readMetricsWithin(body: *String, encoding: Encoding, limits: *Limits) -> Result<ExportMetricsServiceRequest, Problem> {
+    local out = (encoding == Encoding.Json ? readMetricsJson(body, limits) : protoDecodeWithin<ExportMetricsServiceRequest>(body, limits))?
+    cleanMetrics(&out)
+    return Result.Ok(out)
+}
+
+fn readMetricsJson(body: *String, limits: *Limits) -> Result<ExportMetricsServiceRequest, Problem> {
+    local out = create<ExportMetricsServiceRequest>()
+    local r = JsonReader(body, limits)
+    readMetricsRequest(&r, &out)
+    r.finish()
+    if r.failed { return Result.Err(r.problem.clone()) }
     return Result.Ok(out)
 }
 

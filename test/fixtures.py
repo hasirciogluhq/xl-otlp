@@ -1,4 +1,4 @@
-"""Makes test/data/*.pb, random.json and spans.json with the official Protobuf messages of OpenTelemetry; run it again when a file there changes.
+"""Makes test/data/*.pb, random.json, spans.json and metrics.json with the official Protobuf messages of OpenTelemetry; run it again when a file there changes.
 
     pip install opentelemetry-proto && python3 test/fixtures.py
 
@@ -12,6 +12,7 @@ import random
 
 from google.protobuf import json_format
 from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import ExportLogsServiceRequest
+from opentelemetry.proto.collector.metrics.v1.metrics_service_pb2 import ExportMetricsServiceRequest
 from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
 
 DATA = pathlib.Path(__file__).parent / "data"
@@ -136,6 +137,96 @@ def random_traces():
     return request
 
 
+DOUBLES = [0.0, -0.0, 1.5, -2.25, 5e-324, 1.7976931348623157e308, math.inf, -math.inf]
+
+
+def fill_number(target):
+    kind = random.randrange(3)
+    if kind == 1:
+        target.as_double = random.choice(DOUBLES + [random.random()])
+    elif kind == 2:
+        target.as_int = random.choice([0, 1, -1, 2**63 - 1, -(2**63), random.getrandbits(40)])
+
+
+def fill_point(point):
+    fill_attributes(point.attributes, 0)
+    point.start_time_unix_nano = random.getrandbits(61)
+    point.time_unix_nano = random.getrandbits(61)
+    point.flags = random.choice([0, 1])
+
+
+def fill_exemplars(point):
+    for _ in range(random.randrange(3)):
+        e = point.exemplars.add(time_unix_nano=random.getrandbits(61), trace_id=random.choice([b"", random.randbytes(16)]),
+                                span_id=random.choice([b"", random.randbytes(8)]))
+        fill_attributes(e.filtered_attributes, 0)
+        fill_number(e)
+
+
+def fill_optional(point):
+    for name in ("sum", "min", "max"):
+        if random.random() < 0.6:
+            setattr(point, name, random.choice(DOUBLES))
+
+
+def fill_metric(metric, kind):
+    metric.name = random.choice(TEXTS[1:])
+    metric.description = random.choice(TEXTS)
+    metric.unit = random.choice(["", "ms", "By", "{request}"])
+    for _ in range(random.randrange(2)):
+        fill(metric.metadata.add(key="m").value, 0)
+    if kind in ("gauge", "sum"):
+        data = getattr(metric, kind)
+        for _ in range(3):
+            point = data.data_points.add()
+            fill_point(point)
+            fill_number(point)
+            fill_exemplars(point)
+        if kind == "sum":
+            data.aggregation_temporality = random.randrange(3)
+            data.is_monotonic = random.random() < 0.5
+    elif kind == "histogram":
+        metric.histogram.aggregation_temporality = random.randrange(1, 3)
+        for _ in range(3):
+            point = metric.histogram.data_points.add(count=random.getrandbits(40))
+            fill_point(point)
+            fill_optional(point)
+            size = random.randrange(4)
+            point.explicit_bounds.extend(sorted(random.random() for _ in range(size)))
+            point.bucket_counts.extend(random.getrandbits(20) for _ in range(size + 1))
+            fill_exemplars(point)
+    elif kind == "exponential_histogram":
+        metric.exponential_histogram.aggregation_temporality = random.randrange(1, 3)
+        for _ in range(3):
+            point = metric.exponential_histogram.data_points.add(
+                count=random.getrandbits(40), scale=random.randrange(-10, 21), zero_count=random.getrandbits(8),
+                zero_threshold=random.choice([0.0, 0.001]))
+            fill_point(point)
+            fill_optional(point)
+            for side in (point.positive, point.negative):
+                side.offset = random.randrange(-100, 100)
+                side.bucket_counts.extend(random.choice([0, 1, 2**64 - 1]) for _ in range(random.randrange(4)))
+            fill_exemplars(point)
+    else:
+        for _ in range(2):
+            point = metric.summary.data_points.add(count=random.getrandbits(40), sum=random.choice(DOUBLES))
+            fill_point(point)
+            for q in (0.5, 0.99):
+                point.quantile_values.add(quantile=q, value=random.random())
+
+
+def random_metrics():
+    request = ExportMetricsServiceRequest()
+    for _ in range(3):
+        r = request.resource_metrics.add(schema_url=random.choice(TEXTS))
+        fill_attributes(r.resource.attributes, 0)
+        s = r.scope_metrics.add(schema_url=random.choice(TEXTS))
+        s.scope.name = random.choice(TEXTS[1:])
+        for kind in ("gauge", "sum", "histogram", "exponential_histogram", "summary"):
+            fill_metric(s.metrics.add(), kind)
+    return request
+
+
 def write(name, request):
     tree = json_format.MessageToDict(request, use_integers_for_enums=True)
     swap_ids(tree, to_hex)
@@ -156,6 +247,8 @@ def main():
     (DATA / "trace.pb").write_bytes(json_format.ParseDict(tree, ExportTraceServiceRequest()).SerializeToString())
     random.seed(2)
     write("spans", random_traces())
+    random.seed(3)
+    write("metrics", random_metrics())
 
 
 main()

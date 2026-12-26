@@ -31,6 +31,17 @@ class ExportTraceServiceResponse {
     @field(1) partialSuccess: Option<ExportTracePartialSuccess>
 }
 
+@ulak(package = "opentelemetry.proto.collector.metrics.v1")
+class ExportMetricsPartialSuccess {
+    @field(1) rejectedDataPoints: i64
+    @field(2) errorMessage: String
+}
+
+@ulak(package = "opentelemetry.proto.collector.metrics.v1")
+class ExportMetricsServiceResponse {
+    @field(1) partialSuccess: Option<ExportMetricsPartialSuccess>
+}
+
 @ulak(package = "google.protobuf")
 class Any {
     @field(1) typeUrl: String
@@ -92,6 +103,20 @@ export fn partialTracesBody(encoding: Encoding, rejected: u32, message: *String)
         return protoEncode(&answer)
     }
     return partialJson("rejectedSpans", rejected, &text)
+}
+
+/// The same for `/v1/metrics`, where `rejected` counts data points.
+export fn partialMetricsBody(encoding: Encoding, rejected: u32, message: *String) -> String {
+    local text = sendable(message)
+    if encoding == Encoding.Protobuf {
+        local part = ExportMetricsPartialSuccess()
+        part.rejectedDataPoints = rejected as i64
+        part.errorMessage = text
+        local answer = ExportMetricsServiceResponse()
+        answer.partialSuccess = Option.Some(part)
+        return protoEncode(&answer)
+    }
+    return partialJson("rejectedDataPoints", rejected, &text)
 }
 
 fn partialJson(counter: str, rejected: u32, text: *String) -> String {

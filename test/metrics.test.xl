@@ -1,0 +1,109 @@
+// The metrics signal against bytes of the official Protobuf library (test/fixtures.py), and against broken input.
+from "std" import String, Result, Option, Suite, T, suiteInit, test, suiteRun, expectEq, expectTrue, expectEqStr, fsReadAllString
+from "github.com/hasirciogluhq/xl-proto" import protoEncode
+from "../src/index" import Encoding, readMetrics, readMetricsWithin, MetricData, Temporality, Number, ProblemKind, defaultLimits, badRequestBody
+
+fn data(name: str) -> String {
+    local path = String("test/data/")
+    path.append(name)
+    return fsReadAllString(path.cstr())
+}
+
+/// A request with one metric, written with these members.
+fn request(members: str) -> String {
+    local s = String("{\"resourceMetrics\":[{\"scopeMetrics\":[{\"metrics\":[{")
+    s.append(members)
+    s.append("}]}]}]}")
+    return s
+}
+
+fn problemOf(members: str) -> String {
+    local body = request(members)
+    switch readMetrics(&body, Encoding.Json) {
+        case Result.Ok(v) { return String("ok") }
+        case Result.Err(p) { return p.text() }
+    }
+}
+
+fn everyFieldOfAMetric(t: *T) {
+    local bytes = data("metrics.pb")
+    local fromJson = readMetrics(&data("metrics.json"), Encoding.Json).unwrap()
+    local fromBytes = readMetrics(&bytes, Encoding.Protobuf).unwrap()
+    expectTrue(t, bytes.length() > 100)
+    expectTrue(t, protoEncode(&fromJson).equals(&bytes))
+    expectTrue(t, protoEncode(&fromBytes).equals(&bytes))
+}
+
+fn fieldsOfAPoint(t: *T) {
+    local body = request("\"name\":\"n\",\"sum\":{\"aggregationTemporality\":2,\"isMonotonic\":true,\"dataPoints\":[{\"asInt\":\"-7\",\"timeUnixNano\":\"5\"}]}")
+    local metrics = readMetrics(&body, Encoding.Json).unwrap()
+    expectEq(t, metrics.pointCount() as i64, 1)
+    local m = metrics.resourceMetrics.get(0).scopeMetrics.get(0).metrics.get(0)
+    local seen = false
+    switch m.data {
+        case MetricData.Sum(s) {
+            local p = s.dataPoints.get(0)
+            seen = s.temporality() == Temporality.Cumulative && s.isMonotonic && p.recorded() && p.value.toF64().unwrap() == -7.0
+        }
+        default { }
+    }
+    expectTrue(t, seen)
+}
+
+fn rulesOfTheJsonForm(t: *T) {
+    expectEqStr(t, problemOf("\"gauge\":null,\"new\":{\"a\":1}").asStr(), "ok")
+    expectEqStr(t, problemOf("\"gauge\":{\"dataPoints\":[{\"asInt\":1.5}]}").asStr(),
+        "resourceMetrics[0].scopeMetrics[0].metrics[0].gauge.dataPoints[0]: the number does not fit the type of the field")
+    expectTrue(t, !problemOf("\"histogram\":{\"dataPoints\":[{\"bucketCounts\":[-1]}]}").equals("ok"))
+    expectTrue(t, !problemOf("\"histogram\":{\"dataPoints\":[{\"explicitBounds\":[\"x\"]}]}").equals("ok"))
+}
+
+/// A request with a metric of every kind. It is small, and its numbers are short: thousands of copies are read below.
+fn everyKind() -> String {
+    local s = String()
+    s.append("{\"resourceMetrics\":[{\"scopeMetrics\":[{\"metrics\":[{\"name\":\"g\",\"gauge\":{\"dataPoints\":[{\"attributes\":[{")
+    s.append("\"key\":\"a\",\"value\":{\"stringValue\":\"b\"}}],\"asDouble\":1.5,\"exemplars\":[{\"asInt\":\"1\",\"timeUnixNano\":\"2\",")
+    s.append("\"spanId\":\"eee19b7ec3c1b174\",\"traceId\":\"5b8efff798038103d269b633813fc60c\"}]}]}},{\"name\":\"s\",\"sum\":{\"a")
+    s.append("ggregationTemporality\":2,\"isMonotonic\":true,\"dataPoints\":[{\"asInt\":\"7\",\"flags\":1}]}},{\"name\":\"h\",\"hi")
+    s.append("stogram\":{\"dataPoints\":[{\"count\":\"3\",\"sum\":2.5,\"bucketCounts\":[\"1\",\"2\"],\"explicitBounds\":[0.5],\"min\"")
+    s.append(":0.1,\"max\":2}]}},{\"name\":\"e\",\"exponentialHistogram\":{\"dataPoints\":[{\"scale\":-2,\"zeroCount\":\"1\",\"posi")
+    s.append("tive\":{\"offset\":-3,\"bucketCounts\":[\"1\"]}}]}},{\"name\":\"q\",\"summary\":{\"dataPoints\":[{\"count\":\"1\",\"sum\"")
+    s.append(":2,\"quantileValues\":[{\"quantile\":0.5,\"value\":2}]}]}}]}]}]}")
+    return s
+}
+
+/// Every beginning of a body is refused, and no changed byte ends the program.
+fn brokenBodies(t: *T) {
+    local json = everyKind()
+    expectEq(t, readMetrics(&json, Encoding.Json).unwrap().pointCount() as i64, 5)
+    for n in 0..json.length() { expectTrue(t, readMetrics(&json.slice(0, n), Encoding.Json).isErr()) }
+    local pb = data("metrics.pb")
+    local seed: u32 = 1
+    for round in 0..4000 {
+        local encoding = round % 2 == 0 ? Encoding.Json : Encoding.Protobuf
+        local bytes = encoding == Encoding.Json ? json.clone() : pb.clone()
+        for change in 0..3 {
+            seed = seed * 1664525 + 1013904223
+            local at = (seed >> 8) as usize % bytes.length()
+            seed = seed * 1664525 + 1013904223
+            bytes.ptr[at] = (seed >> 16) as u8
+        }
+        switch readMetrics(&bytes, encoding) {
+            case Result.Ok(metrics) { metrics.pointCount() }
+            case Result.Err(p) { badRequestBody(encoding, &p) }
+        }
+    }
+    local limits = defaultLimits()
+    limits.items = 2
+    expectTrue(t, readMetricsWithin(&pb, Encoding.Protobuf, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+}
+
+@entry fn main() -> i32 {
+    local s = Suite { }
+    suiteInit(&s)
+    test(&s, "every field of a metric", everyFieldOfAMetric)
+    test(&s, "fields of a point", fieldsOfAPoint)
+    test(&s, "rules of the JSON form", rulesOfTheJsonForm)
+    test(&s, "broken bodies", brokenBodies)
+    return suiteRun(&s)
+}

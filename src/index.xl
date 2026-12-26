@@ -1,7 +1,10 @@
 // xl-otlp: reads OpenTelemetry data (OTLP) sent as Protobuf or JSON, and writes the answers.
-export { Encoding, encodingOf, contentTypeOf, readLogs, readLogsWithin, readTraces, readTracesWithin } from "request"
-export { acceptedBody, partialLogsBody, partialTracesBody, failureBody, badRequestBody } from "response"
+export { Encoding, encodingOf, contentTypeOf, readLogs, readLogsWithin, readTraces, readTracesWithin, readMetrics, readMetricsWithin } from "request"
+export { acceptedBody, partialLogsBody, partialTracesBody, partialMetricsBody, failureBody, badRequestBody } from "response"
 export { ExportLogsServiceRequest, ResourceLogs, ScopeLogs, LogRecord, Level } from "logs"
 export { ExportTraceServiceRequest, ResourceSpans, ScopeSpans, Span, SpanEvent, SpanLink, Status, SpanKind, StatusCode } from "traces"
+export { ExportMetricsServiceRequest, ResourceMetrics, ScopeMetrics, Metric, MetricData, Temporality, NO_RECORDED_VALUE } from "metrics"
+export { Gauge, Sum, Histogram, ExponentialHistogram, Summary, Number, Exemplar, Buckets, ValueAtQuantile } from "metrics"
+export { NumberDataPoint, HistogramDataPoint, ExponentialHistogramDataPoint, SummaryDataPoint } from "metrics"
 export { Value, AnyValue, ArrayValue, KeyValueList, KeyValue, InstrumentationScope, Resource, attribute } from "common"
 export { Problem, ProblemKind, Limits, defaultLimits } from "github.com/hasirciogluhq/xl-ulak"

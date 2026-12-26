@@ -1,0 +1,2251 @@
+{
+ "resourceMetrics": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "key.0çay ☕",
+      "value": {
+       "kvlistValue": {}
+      }
+     }
+    ]
+   },
+   "scopeMetrics": [
+    {
+     "scope": {
+      "name": "a"
+     },
+     "metrics": [
+      {
+       "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "description": "çay ☕",
+       "unit": "ms",
+       "gauge": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "1995769927580353603",
+          "timeUnixNano": "1090085180740827468",
+          "exemplars": [
+           {
+            "timeUnixNano": "1846769892400199347"
+           }
+          ],
+          "asInt": "9223372036854775807",
+          "attributes": [
+           {
+            "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0 é",
+                "value": {
+                 "boolValue": true
+                }
+               },
+               {
+                "key": "key.1a",
+                "value": {
+                 "arrayValue": {}
+                }
+               },
+               {
+                "key": "key.2 é",
+                "value": {
+                 "stringValue": "a"
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+           },
+           {
+            "key": "key.2çay ☕"
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1347192918788990043",
+          "timeUnixNano": "2084947336030432772",
+          "exemplars": [
+           {
+            "timeUnixNano": "1396924034082504532",
+            "asDouble": "-Infinity",
+            "traceId": "2c95d8ab079310b296e5c0295e7dd8b2",
+            "filteredAttributes": [
+             {
+              "key": "key.0 é",
+              "value": {
+               "doubleValue": -0.0
+              }
+             }
+            ]
+           }
+          ],
+          "asInt": "0",
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "doubleValue": "-Infinity"
+            }
+           },
+           {
+            "key": "key.1 é",
+            "value": {
+             "doubleValue": "-Infinity"
+            }
+           },
+           {
+            "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "bytesValue": "tGrHlQ=="
+            }
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1846047133654164437",
+          "timeUnixNano": "946460532893645861",
+          "exemplars": [
+           {
+            "timeUnixNano": "1772713402110126476",
+            "spanId": "2BD0B7600CB7EBB7",
+            "asInt": "1",
+            "filteredAttributes": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "intValue": "-1"
+              }
+             },
+             {
+              "key": "key.1",
+              "value": {
+               "stringValue": ""
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "description": "çay ☕",
+       "unit": "By",
+       "sum": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "2000962230179976105",
+          "timeUnixNano": "723643909992745463",
+          "exemplars": [
+           {
+            "timeUnixNano": "1061632332830786703",
+            "asDouble": 1.5,
+            "spanId": "0996C09EF2E10EF9",
+            "filteredAttributes": [
+             {
+              "key": "key.0 é",
+              "value": {
+               "intValue": "9223372036854775807"
+              }
+             },
+             {
+              "key": "key.1çay ☕",
+              "value": {
+               "doubleValue": 0.0
+              }
+             },
+             {
+              "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "bytesValue": ""
+              }
+             }
+            ]
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1446550116204754290",
+          "timeUnixNano": "1075100302108753821",
+          "exemplars": [
+           {
+            "timeUnixNano": "1701791199220176660",
+            "spanId": "CE319BF61596815E",
+            "filteredAttributes": [
+             {
+              "key": "key.0çay ☕",
+              "value": {
+               "bytesValue": "XQ=="
+              }
+             },
+             {
+              "key": "key.1a",
+              "value": {
+               "bytesValue": "Bdg="
+              }
+             },
+             {
+              "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "doubleValue": "-Infinity"
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "1874781441661056467",
+            "asInt": "-1",
+            "filteredAttributes": [
+             {
+              "key": "key.0a",
+              "value": {
+               "bytesValue": "rQ=="
+              }
+             },
+             {
+              "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "stringValue": ""
+              }
+             }
+            ]
+           }
+          ],
+          "asInt": "-9223372036854775808",
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1499333782975040181",
+          "timeUnixNano": "2040436485346305040",
+          "asDouble": -0.0,
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "boolValue": true
+            }
+           }
+          ],
+          "flags": 1
+         }
+        ],
+        "aggregationTemporality": 2
+       }
+      },
+      {
+       "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "unit": "ms",
+       "histogram": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "81037670767798123",
+          "timeUnixNano": "1851485088640069645",
+          "count": "144265721318",
+          "bucketCounts": [
+           "695096",
+           "20809",
+           "550464",
+           "563081"
+          ],
+          "explicitBounds": [
+           0.17182159053673707,
+           0.29988806872849316,
+           0.7452982673109616
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "2165284483784348165",
+            "asDouble": -0.0,
+            "spanId": "E630A240B95CD4F8"
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0çay ☕",
+            "value": {
+             "doubleValue": "-Infinity"
+            }
+           },
+           {
+            "key": "key.1çay ☕",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {},
+               {
+                "arrayValue": {
+                 "values": [
+                  {
+                   "intValue": "-9223372036854775808"
+                  }
+                 ]
+                }
+               },
+               {
+                "arrayValue": {
+                 "values": [
+                  {}
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.2 é",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "value": {
+                 "bytesValue": "3A=="
+                }
+               },
+               {
+                "key": "key.1",
+                "value": {
+                 "doubleValue": 5e-324
+                }
+               }
+              ]
+             }
+            }
+           }
+          ],
+          "max": 0.0
+         },
+         {
+          "startTimeUnixNano": "552149326883354386",
+          "timeUnixNano": "631244910400045768",
+          "count": "977253824792",
+          "bucketCounts": [
+           "552878",
+           "544915"
+          ],
+          "explicitBounds": [
+           0.26858611120349984
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "1090433192412614311"
+           }
+          ],
+          "min": "Infinity",
+          "max": 5e-324
+         },
+         {
+          "startTimeUnixNano": "1643418722078894668",
+          "timeUnixNano": "1188441966846442553",
+          "count": "528574824838",
+          "sum": 1.7976931348623157e+308,
+          "bucketCounts": [
+           "344746",
+           "449524",
+           "129766"
+          ],
+          "explicitBounds": [
+           0.19108200064318437,
+           0.3608345856139843
+          ],
+          "flags": 1,
+          "min": "Infinity"
+         }
+        ],
+        "aggregationTemporality": 2
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "bytesValue": "y47lFc4="
+         }
+        }
+       ]
+      },
+      {
+       "name": " é",
+       "unit": "{request}",
+       "exponentialHistogram": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "2044215130592910488",
+          "timeUnixNano": "122359015911779088",
+          "count": "408206411608",
+          "scale": 4,
+          "zeroCount": "154",
+          "positive": {
+           "offset": 17
+          },
+          "negative": {
+           "offset": -38,
+           "bucketCounts": [
+            "18446744073709551615"
+           ]
+          },
+          "flags": 1,
+          "exemplars": [
+           {
+            "timeUnixNano": "1360221510043081459",
+            "traceId": "DC215312B4689ACDFA7EC56C60F67439",
+            "asInt": "-9223372036854775808",
+            "filteredAttributes": [
+             {
+              "key": "key.0çay ☕",
+              "value": {
+               "doubleValue": -0.0
+              }
+             },
+             {
+              "key": "key.1 é",
+              "value": {
+               "arrayValue": {}
+              }
+             }
+            ]
+           }
+          ],
+          "max": "Infinity",
+          "zeroThreshold": 0.001
+         },
+         {
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "intValue": "0"
+            }
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+           },
+           {
+            "key": "key.2",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {}
+              ]
+             }
+            }
+           }
+          ],
+          "startTimeUnixNano": "1940448917081259425",
+          "timeUnixNano": "279660648746475308",
+          "count": "889501184191",
+          "scale": 8,
+          "zeroCount": "183",
+          "positive": {
+           "offset": -28,
+           "bucketCounts": [
+            "0",
+            "0"
+           ]
+          },
+          "negative": {
+           "offset": 96,
+           "bucketCounts": [
+            "0"
+           ]
+          },
+          "exemplars": [
+           {
+            "timeUnixNano": "230384754803616344",
+            "traceId": "407a3fef445aa68d93d6a60fcc88d48c"
+           },
+           {
+            "timeUnixNano": "414527024809629729",
+            "spanId": "74cbbd40379a125e",
+            "traceId": "977a5ea5ebc6fd3f3b974274ededb09d",
+            "asInt": "9223372036854775807",
+            "filteredAttributes": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "arrayValue": {}
+              }
+             },
+             {
+              "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "intValue": "9223372036854775807"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "attributes": [
+           {
+            "key": "key.0 é",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "boolValue": true
+               }
+              ]
+             }
+            }
+           }
+          ],
+          "startTimeUnixNano": "1114877928757727940",
+          "timeUnixNano": "1610951754590403961",
+          "count": "625737385018",
+          "sum": 1.5,
+          "scale": 14,
+          "zeroCount": "148",
+          "positive": {
+           "offset": -41,
+           "bucketCounts": [
+            "18446744073709551615",
+            "18446744073709551615"
+           ]
+          },
+          "negative": {
+           "offset": 5,
+           "bucketCounts": [
+            "0",
+            "1"
+           ]
+          },
+          "flags": 1,
+          "min": -2.25,
+          "max": 1.7976931348623157e+308,
+          "zeroThreshold": 0.001
+         }
+        ],
+        "aggregationTemporality": 1
+       }
+      },
+      {
+       "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "description": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "unit": "{request}",
+       "summary": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "2289216625942359700",
+          "timeUnixNano": "166884341815730929",
+          "count": "623510056320",
+          "sum": 1.7976931348623157e+308,
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.7831151093064876
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.8818510171790337
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0çay ☕",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "kvlistValue": {
+                  "values": [
+                   {
+                    "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+                   }
+                  ]
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "586081714642090624",
+          "timeUnixNano": "2052597676758383225",
+          "count": "511298016829",
+          "sum": -2.25,
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.7758008707957195
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.1374797536968122
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0 é",
+            "value": {
+             "stringValue": "a"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "schemaUrl": "a"
+  },
+  {
+   "scopeMetrics": [
+    {
+     "scope": {
+      "name": "çay ☕"
+     },
+     "metrics": [
+      {
+       "name": "a",
+       "description": "çay ☕",
+       "unit": "ms",
+       "gauge": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "213618681533636333",
+          "timeUnixNano": "1922909670471698070",
+          "exemplars": [
+           {
+            "timeUnixNano": "1338080802265475592",
+            "spanId": "6994B5557F31DB54",
+            "asInt": "9223372036854775807",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "stringValue": "a"
+              }
+             },
+             {
+              "key": "key.1 é",
+              "value": {
+               "kvlistValue": {
+                "values": [
+                 {
+                  "key": "key.0a",
+                  "value": {
+                   "bytesValue": ""
+                  }
+                 },
+                 {
+                  "key": "key.1çay ☕",
+                  "value": {
+                   "stringValue": " é"
+                  }
+                 },
+                 {
+                  "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                  "value": {
+                   "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "doubleValue": "Infinity"
+              }
+             }
+            ]
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1172943025059329949",
+          "timeUnixNano": "137251024395502344",
+          "asInt": "621601571440",
+          "attributes": [
+           {
+            "key": "key.0 é",
+            "value": {
+             "doubleValue": "Infinity"
+            }
+           },
+           {
+            "key": "key.1 é",
+            "value": {
+             "stringValue": " é"
+            }
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "2148686153408317534",
+          "timeUnixNano": "326009881554179177",
+          "exemplars": [
+           {
+            "timeUnixNano": "693058705772477689",
+            "traceId": "04B2C1A5E2DED82F60142C7545C37C7B",
+            "asInt": "-9223372036854775808"
+           }
+          ],
+          "asInt": "-9223372036854775808",
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "bytesValue": "JO1IdB8="
+            }
+           }
+          ],
+          "flags": 1
+         }
+        ]
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "stringValue": " é"
+         }
+        }
+       ]
+      },
+      {
+       "name": " é",
+       "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "unit": "{request}",
+       "sum": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "1163786167603954804",
+          "timeUnixNano": "569995839845552876",
+          "asDouble": "-Infinity",
+          "exemplars": [
+           {
+            "timeUnixNano": "1779442994733438456",
+            "asInt": "999778119424"
+           },
+           {
+            "timeUnixNano": "426225687283768613",
+            "traceId": "637fbbb2e3696d3008ed2c9188eca96a",
+            "asInt": "-1",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "intValue": "1"
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+           },
+           {
+            "key": "key.1a"
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "439229201090018635",
+          "timeUnixNano": "1461996635773063546",
+          "exemplars": [
+           {
+            "timeUnixNano": "1134180871081430499",
+            "asInt": "9223372036854775807"
+           },
+           {
+            "timeUnixNano": "1305117626884691545"
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0çay ☕"
+           },
+           {
+            "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "bytesValue": "Nlr65w=="
+               },
+               {
+                "doubleValue": 1.7976931348623157e+308
+               },
+               {
+                "kvlistValue": {}
+               }
+              ]
+             }
+            }
+           }
+          ]
+         },
+         {
+          "startTimeUnixNano": "783149142519634493",
+          "timeUnixNano": "757117240053585004",
+          "exemplars": [
+           {
+            "timeUnixNano": "2137460580640695559",
+            "traceId": "D1E2B1087EA348B7CB1479145F445EBD"
+           },
+           {
+            "timeUnixNano": "1611858725069445651",
+            "spanId": "027E71C9577DEE0A"
+           }
+          ],
+          "asInt": "0",
+          "attributes": [
+           {
+            "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "intValue": "9223372036854775807"
+            }
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+           }
+          ],
+          "flags": 1
+         }
+        ],
+        "aggregationTemporality": 2,
+        "isMonotonic": true
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "stringValue": "çay ☕"
+         }
+        }
+       ]
+      },
+      {
+       "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "description": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "histogram": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "2236037696987203898",
+          "timeUnixNano": "1854344188665068479",
+          "count": "504505779243",
+          "sum": 1.7976931348623157e+308,
+          "bucketCounts": [
+           "612922",
+           "423359"
+          ],
+          "explicitBounds": [
+           0.02222705014619164
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "1468171232977624993"
+           },
+           {
+            "timeUnixNano": "1033070744591012144",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+             },
+             {
+              "key": "key.1a",
+              "value": {
+               "intValue": "9223372036854775807"
+              }
+             },
+             {
+              "key": "key.2a",
+              "value": {
+               "boolValue": true
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "boolValue": true
+            }
+           },
+           {
+            "key": "key.1",
+            "value": {
+             "doubleValue": "Infinity"
+            }
+           },
+           {
+            "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "bytesValue": "VPjcZg=="
+            }
+           }
+          ],
+          "min": "-Infinity",
+          "max": 1.5
+         },
+         {
+          "startTimeUnixNano": "119652989646114444",
+          "timeUnixNano": "1677907197594814615",
+          "count": "1002214980907",
+          "sum": "-Infinity",
+          "bucketCounts": [
+           "659663",
+           "1041025",
+           "361485",
+           "332445"
+          ],
+          "explicitBounds": [
+           0.24997277230860593,
+           0.2658141555645557,
+           0.814669276304247
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1159915361363755388",
+          "timeUnixNano": "1111060606013604522",
+          "count": "747567923000",
+          "sum": 1.7976931348623157e+308,
+          "bucketCounts": [
+           "319525",
+           "788088",
+           "636414"
+          ],
+          "explicitBounds": [
+           0.0342118098014057,
+           0.9400898416238018
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "909321924399622388",
+            "spanId": "ED405B1DAD1BEA81",
+            "traceId": "05b77816181983f2c8751e4becde212f",
+            "filteredAttributes": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "arrayValue": {
+                "values": [
+                 {
+                  "arrayValue": {
+                   "values": [
+                    {
+                     "boolValue": true
+                    },
+                    {
+                     "arrayValue": {
+                      "values": [
+                       {
+                        "intValue": "856607515061"
+                       },
+                       {
+                        "kvlistValue": {
+                         "values": [
+                          {
+                           "key": "key.0çay ☕",
+                           "value": {
+                            "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                           }
+                          },
+                          {
+                           "key": "key.1 é",
+                           "value": {
+                            "doubleValue": "-Infinity"
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       {
+                        "kvlistValue": {}
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.1a",
+              "value": {
+               "boolValue": false
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "1076662710237840976",
+            "asDouble": 1.7976931348623157e+308
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0"
+           },
+           {
+            "key": "key.1"
+           },
+           {
+            "key": "key.2 é",
+            "value": {
+             "stringValue": ""
+            }
+           }
+          ],
+          "min": "-Infinity",
+          "max": "-Infinity"
+         }
+        ],
+        "aggregationTemporality": 1
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "intValue": "-1"
+         }
+        }
+       ]
+      },
+      {
+       "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "exponentialHistogram": {
+        "dataPoints": [
+         {
+          "attributes": [
+           {
+            "key": "key.0",
+            "value": {
+             "kvlistValue": {}
+            }
+           },
+           {
+            "key": "key.1 é",
+            "value": {
+             "intValue": "0"
+            }
+           }
+          ],
+          "startTimeUnixNano": "352040108171915095",
+          "timeUnixNano": "1486246722101942285",
+          "count": "1051351639452",
+          "sum": 0.0,
+          "scale": 19,
+          "zeroCount": "26",
+          "positive": {
+           "offset": -44,
+           "bucketCounts": [
+            "18446744073709551615",
+            "18446744073709551615",
+            "1"
+           ]
+          },
+          "negative": {
+           "offset": 37,
+           "bucketCounts": [
+            "1"
+           ]
+          },
+          "min": 5e-324,
+          "zeroThreshold": 0.001
+         },
+         {
+          "startTimeUnixNano": "2228401814798058899",
+          "timeUnixNano": "459454900019241053",
+          "count": "88572499545",
+          "sum": "-Infinity",
+          "scale": -9,
+          "zeroCount": "211",
+          "positive": {
+           "offset": 94,
+           "bucketCounts": [
+            "1",
+            "18446744073709551615"
+           ]
+          },
+          "negative": {
+           "offset": 69,
+           "bucketCounts": [
+            "0",
+            "1",
+            "18446744073709551615"
+           ]
+          },
+          "flags": 1,
+          "exemplars": [
+           {
+            "timeUnixNano": "874851852050945657",
+            "traceId": "0c99bb348d4bee1dd0d5078a0c1fef01",
+            "asInt": "-9223372036854775808",
+            "filteredAttributes": [
+             {
+              "key": "key.0çay ☕",
+              "value": {
+               "intValue": "0"
+              }
+             },
+             {
+              "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "bytesValue": "WLvI"
+              }
+             }
+            ]
+           }
+          ],
+          "min": -0.0
+         },
+         {
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "stringValue": "çay ☕"
+               },
+               {
+                "intValue": "181776888514"
+               },
+               {
+                "intValue": "239342906339"
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0çay ☕",
+                "value": {
+                 "intValue": "9223372036854775807"
+                }
+               },
+               {
+                "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "arrayValue": {
+                  "values": [
+                   {},
+                   {
+                    "doubleValue": 0.0
+                   },
+                   {
+                    "boolValue": false
+                   }
+                  ]
+                 }
+                }
+               },
+               {
+                "key": "key.2",
+                "value": {
+                 "boolValue": true
+                }
+               }
+              ]
+             }
+            }
+           }
+          ],
+          "startTimeUnixNano": "141501277505527409",
+          "timeUnixNano": "1088582291667941447",
+          "count": "271502780058",
+          "sum": -2.25,
+          "scale": 1,
+          "zeroCount": "214",
+          "positive": {
+           "offset": 89,
+           "bucketCounts": [
+            "18446744073709551615"
+           ]
+          },
+          "negative": {
+           "offset": -27,
+           "bucketCounts": [
+            "0"
+           ]
+          },
+          "exemplars": [
+           {
+            "timeUnixNano": "2094787089213234308",
+            "spanId": "2846C07C3B4C42C3",
+            "filteredAttributes": [
+             {
+              "key": "key.0 é",
+              "value": {
+               "bytesValue": "bg=="
+              }
+             },
+             {
+              "key": "key.1çay ☕",
+              "value": {
+               "kvlistValue": {
+                "values": [
+                 {
+                  "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "value": {
+                   "intValue": "-1"
+                  }
+                 },
+                 {
+                  "key": "key.1çay ☕"
+                 },
+                 {
+                  "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                  "value": {
+                   "bytesValue": "oM4="
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.2çay ☕",
+              "value": {
+               "intValue": "-9223372036854775808"
+              }
+             }
+            ]
+           }
+          ],
+          "min": "Infinity",
+          "max": "-Infinity"
+         }
+        ],
+        "aggregationTemporality": 2
+       }
+      },
+      {
+       "name": "a",
+       "description": "a",
+       "unit": "ms",
+       "summary": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "2268199000424668481",
+          "timeUnixNano": "1828860832438455147",
+          "count": "1044388855268",
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.3548946304566386
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.9656339867825489
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "603489201878860644",
+          "timeUnixNano": "1549467027130459479",
+          "count": "1075300137057",
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.41821862550745503
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.26035497590551726
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "intValue": "9223372036854775807"
+            }
+           },
+           {
+            "key": "key.1çay ☕"
+           },
+           {
+            "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+            }
+           }
+          ],
+          "flags": 1
+         }
+        ]
+       }
+      }
+     ],
+     "schemaUrl": "çay ☕"
+    }
+   ],
+   "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "scopeMetrics": [
+    {
+     "scope": {
+      "name": "a"
+     },
+     "metrics": [
+      {
+       "name": "çay ☕",
+       "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "unit": "ms",
+       "gauge": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "1120226993852197962",
+          "timeUnixNano": "139331636652262032",
+          "asDouble": 0.521136035513033,
+          "exemplars": [
+           {
+            "timeUnixNano": "1195371025923928337",
+            "asDouble": -0.0,
+            "filteredAttributes": [
+             {
+              "key": "key.0çay ☕",
+              "value": {
+               "kvlistValue": {
+                "values": [
+                 {
+                  "key": "key.0çay ☕",
+                  "value": {
+                   "doubleValue": 1.5
+                  }
+                 },
+                 {
+                  "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "value": {
+                   "bytesValue": "hQ=="
+                  }
+                 },
+                 {
+                  "key": "key.2",
+                  "value": {
+                   "arrayValue": {
+                    "values": [
+                     {
+                      "intValue": "-9223372036854775808"
+                     },
+                     {
+                      "doubleValue": -0.0
+                     },
+                     {
+                      "kvlistValue": {
+                       "values": [
+                        {
+                         "key": "key.0çay ☕",
+                         "value": {
+                          "doubleValue": -0.0
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.1çay ☕"
+             },
+             {
+              "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "kvlistValue": {
+                "values": [
+                 {
+                  "key": "key.0a",
+                  "value": {
+                   "doubleValue": 1.5
+                  }
+                 },
+                 {
+                  "key": "key.1 é",
+                  "value": {
+                   "arrayValue": {
+                    "values": [
+                     {
+                      "bytesValue": ""
+                     },
+                     {
+                      "doubleValue": 0.0
+                     },
+                     {
+                      "bytesValue": "Tpw="
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 {
+                  "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                  "value": {
+                   "doubleValue": "-Infinity"
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "bytesValue": "MLE7Ig=="
+            }
+           },
+           {
+            "key": "key.1çay ☕"
+           },
+           {
+            "key": "key.2a"
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1885738822641141582",
+          "timeUnixNano": "12372851079165544",
+          "exemplars": [
+           {
+            "timeUnixNano": "617650384008529634",
+            "asDouble": 0.0,
+            "filteredAttributes": [
+             {
+              "key": "key.0a",
+              "value": {
+               "boolValue": false
+              }
+             }
+            ]
+           }
+          ],
+          "asInt": "-1",
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "intValue": "89066745672"
+            }
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "stringValue": " é"
+            }
+           },
+           {
+            "key": "key.2 é",
+            "value": {
+             "stringValue": " é"
+            }
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "1751211970132439150",
+          "timeUnixNano": "406178959704274763",
+          "exemplars": [
+           {
+            "timeUnixNano": "301506875216364594",
+            "asDouble": 0.0,
+            "spanId": "9831e3886a63da36"
+           },
+           {
+            "timeUnixNano": "240912950290834491",
+            "asDouble": 1.7976931348623157e+308,
+            "filteredAttributes": [
+             {
+              "key": "key.0",
+              "value": {
+               "bytesValue": "+g=="
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+           }
+          ],
+          "flags": 1
+         }
+        ]
+       }
+      },
+      {
+       "name": " é",
+       "description": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "sum": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "300662262938318103",
+          "timeUnixNano": "1391776331361262373",
+          "asDouble": 1.5,
+          "attributes": [
+           {
+            "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "doubleValue": 0.44228724501364414
+                }
+               },
+               {
+                "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "intValue": "-1"
+                }
+               },
+               {
+                "key": "key.2 é",
+                "value": {
+                 "boolValue": true
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1a",
+            "value": {
+             "bytesValue": "Btc="
+            }
+           }
+          ]
+         },
+         {
+          "startTimeUnixNano": "2005573290653908943",
+          "timeUnixNano": "1830857912140743019",
+          "exemplars": [
+           {
+            "timeUnixNano": "634413732865965258",
+            "asDouble": 5e-324,
+            "traceId": "dbf6af171e91a276d56d568a6558b594",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "bytesValue": "htlwUZc="
+              }
+             },
+             {
+              "key": "key.1çay ☕",
+              "value": {
+               "bytesValue": "nV/R1Vc="
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "420501952549264524",
+            "traceId": "A9AB881FA23A219A97E03480CB6AA738",
+            "asInt": "-9223372036854775808",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "doubleValue": 0.45290301836931623
+              }
+             },
+             {
+              "key": "key.1çay ☕",
+              "value": {
+               "boolValue": false
+              }
+             }
+            ]
+           }
+          ],
+          "asInt": "-9223372036854775808",
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "962541947023278045",
+          "timeUnixNano": "1267903269916391824",
+          "flags": 1
+         }
+        ],
+        "aggregationTemporality": 1,
+        "isMonotonic": true
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "kvlistValue": {}
+         }
+        }
+       ]
+      },
+      {
+       "name": "a",
+       "description": "çay ☕",
+       "unit": "ms",
+       "histogram": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "491621776603815",
+          "timeUnixNano": "2041115746971907803",
+          "count": "132645117806",
+          "sum": "Infinity",
+          "bucketCounts": [
+           "957399",
+           "223375",
+           "462839",
+           "355704"
+          ],
+          "explicitBounds": [
+           0.7374133941828113,
+           0.8284115994057343,
+           0.8376968637182919
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "278379162497918774",
+            "spanId": "73b3b079aa139023",
+            "filteredAttributes": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "intValue": "1"
+              }
+             },
+             {
+              "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "809975743898796681",
+            "filteredAttributes": [
+             {
+              "key": "key.0a",
+              "value": {
+               "arrayValue": {
+                "values": [
+                 {
+                  "arrayValue": {
+                   "values": [
+                    {
+                     "stringValue": " é"
+                    },
+                    {
+                     "stringValue": ""
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "kvlistValue": {
+                   "values": [
+                    {
+                     "key": "key.0"
+                    },
+                    {
+                     "key": "key.1çay ☕",
+                     "value": {
+                      "kvlistValue": {
+                       "values": [
+                        {
+                         "key": "key.0 é",
+                         "value": {
+                          "stringValue": " é"
+                         }
+                        },
+                        {
+                         "key": "key.1çay ☕",
+                         "value": {
+                          "arrayValue": {
+                           "values": [
+                            {
+                             "boolValue": true
+                            }
+                           ]
+                          }
+                         }
+                        },
+                        {
+                         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                         "value": {
+                          "stringValue": ""
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.1 é"
+             },
+             {
+              "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "intValue": "0"
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0 é",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {},
+               {
+                "doubleValue": "Infinity"
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0 é",
+                "value": {
+                 "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                }
+               },
+               {
+                "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "boolValue": true
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.2",
+            "value": {
+             "bytesValue": ""
+            }
+           }
+          ],
+          "min": 0.0,
+          "max": 1.7976931348623157e+308
+         },
+         {
+          "startTimeUnixNano": "2098217537835604942",
+          "timeUnixNano": "1977353433206662285",
+          "count": "902940574448",
+          "sum": "Infinity",
+          "bucketCounts": [
+           "983188",
+           "478992",
+           "125546",
+           "973274"
+          ],
+          "explicitBounds": [
+           0.216070861993108,
+           0.822767772552296,
+           0.8713758278919369
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "1942033867626741123",
+            "filteredAttributes": [
+             {
+              "key": "key.0 é"
+             },
+             {
+              "key": "key.1a",
+              "value": {
+               "arrayValue": {
+                "values": [
+                 {
+                  "arrayValue": {
+                   "values": [
+                    {
+                     "boolValue": true
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "bytesValue": "hw0="
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "key.2 é",
+              "value": {
+               "bytesValue": "7aV0HDU="
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "1019588523994701693",
+            "traceId": "16a0442c3f399990e27d152b3787d83e",
+            "filteredAttributes": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "intValue": "-9223372036854775808"
+              }
+             },
+             {
+              "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "arrayValue": {
+                "values": [
+                 {
+                  "doubleValue": 0.0
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "bytesValue": "vFSp"
+               },
+               {
+                "intValue": "-1"
+               }
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1çay ☕",
+            "value": {
+             "boolValue": false
+            }
+           },
+           {
+            "key": "key.2çay ☕",
+            "value": {
+             "bytesValue": "ycQ="
+            }
+           }
+          ]
+         },
+         {
+          "startTimeUnixNano": "1451076976706126168",
+          "timeUnixNano": "350342876947870790",
+          "count": "591789357544",
+          "sum": 0.0,
+          "bucketCounts": [
+           "302564",
+           "567775",
+           "339153"
+          ],
+          "explicitBounds": [
+           0.5841443456124814,
+           0.6779774865850963
+          ],
+          "exemplars": [
+           {
+            "timeUnixNano": "2129828080418664608",
+            "spanId": "df94476c8d4ab8ad",
+            "asInt": "348588503723",
+            "filteredAttributes": [
+             {
+              "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+              "value": {
+               "bytesValue": "3891Lg=="
+              }
+             },
+             {
+              "key": "key.1a",
+              "value": {
+               "doubleValue": "-Infinity"
+              }
+             },
+             {
+              "key": "key.2 é",
+              "value": {
+               "stringValue": "çay ☕"
+              }
+             }
+            ]
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+           },
+           {
+            "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "value": {
+             "boolValue": true
+            }
+           },
+           {
+            "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                "value": {
+                 "kvlistValue": {
+                  "values": [
+                   {
+                    "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                    "value": {
+                     "kvlistValue": {
+                      "values": [
+                       {
+                        "key": "key.0",
+                        "value": {
+                         "arrayValue": {
+                          "values": [
+                           {
+                            "bytesValue": "lQ=="
+                           },
+                           {
+                            "boolValue": true
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   {
+                    "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "value": {
+                     "boolValue": false
+                    }
+                   }
+                  ]
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          ],
+          "flags": 1,
+          "min": -2.25
+         }
+        ],
+        "aggregationTemporality": 2
+       }
+      },
+      {
+       "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "description": "a",
+       "unit": "{request}",
+       "exponentialHistogram": {
+        "dataPoints": [
+         {
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "boolValue": true
+            }
+           }
+          ],
+          "startTimeUnixNano": "1239426683804582734",
+          "timeUnixNano": "2128724953636715376",
+          "count": "795028104122",
+          "scale": -9,
+          "zeroCount": "155",
+          "positive": {
+           "offset": -30,
+           "bucketCounts": [
+            "0",
+            "1"
+           ]
+          },
+          "negative": {
+           "offset": -70,
+           "bucketCounts": [
+            "0"
+           ]
+          },
+          "flags": 1,
+          "exemplars": [
+           {
+            "timeUnixNano": "1000842937658431133",
+            "filteredAttributes": [
+             {
+              "key": "key.0a",
+              "value": {
+               "doubleValue": "Infinity"
+              }
+             }
+            ]
+           }
+          ],
+          "min": "Infinity",
+          "max": "-Infinity",
+          "zeroThreshold": 0.001
+         },
+         {
+          "attributes": [
+           {
+            "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+            "value": {
+             "bytesValue": ""
+            }
+           }
+          ],
+          "startTimeUnixNano": "1910377677725308498",
+          "timeUnixNano": "327212516216752096",
+          "count": "953906029746",
+          "sum": "-Infinity",
+          "scale": 12,
+          "zeroCount": "34",
+          "positive": {
+           "offset": 90,
+           "bucketCounts": [
+            "18446744073709551615",
+            "18446744073709551615",
+            "18446744073709551615"
+           ]
+          },
+          "negative": {
+           "offset": 46,
+           "bucketCounts": [
+            "1",
+            "1",
+            "1"
+           ]
+          },
+          "exemplars": [
+           {
+            "timeUnixNano": "1350398278070847401",
+            "asInt": "0",
+            "filteredAttributes": [
+             {
+              "key": "key.0a",
+              "value": {
+               "intValue": "768145580797"
+              }
+             }
+            ]
+           },
+           {
+            "timeUnixNano": "1283533898022929983",
+            "asDouble": 1.5,
+            "traceId": "c2c14c904450e4bede7328f7b203cbeb",
+            "filteredAttributes": [
+             {
+              "key": "key.0 é",
+              "value": {
+               "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+              }
+             }
+            ]
+           }
+          ],
+          "min": 1.5,
+          "max": "-Infinity"
+         },
+         {
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+           },
+           {
+            "key": "key.1",
+            "value": {
+             "boolValue": true
+            }
+           }
+          ],
+          "startTimeUnixNano": "190944194459066026",
+          "timeUnixNano": "1810578607752765110",
+          "count": "597501817168",
+          "zeroCount": "171",
+          "positive": {
+           "offset": -83,
+           "bucketCounts": [
+            "18446744073709551615",
+            "18446744073709551615"
+           ]
+          },
+          "negative": {
+           "offset": 6,
+           "bucketCounts": [
+            "0"
+           ]
+          },
+          "flags": 1,
+          "min": "-Infinity",
+          "max": 0.0
+         }
+        ],
+        "aggregationTemporality": 2
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        }
+       ]
+      },
+      {
+       "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "unit": "By",
+       "summary": {
+        "dataPoints": [
+         {
+          "startTimeUnixNano": "1235036794524785269",
+          "timeUnixNano": "2157244907984657690",
+          "count": "235373554349",
+          "sum": "Infinity",
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.6272473202987426
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.4411037150951085
+           }
+          ],
+          "flags": 1
+         },
+         {
+          "startTimeUnixNano": "61097586566896298",
+          "timeUnixNano": "781682267987883706",
+          "count": "877189519213",
+          "quantileValues": [
+           {
+            "quantile": 0.5,
+            "value": 0.19646083901913114
+           },
+           {
+            "quantile": 0.99,
+            "value": 0.5689697676195375
+           }
+          ],
+          "attributes": [
+           {
+            "key": "key.0a",
+            "value": {
+             "intValue": "9223372036854775807"
+            }
+           },
+           {
+            "key": "key.1",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+               },
+               {
+                "intValue": "0"
+               }
+              ]
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "metadata": [
+        {
+         "key": "m",
+         "value": {
+          "stringValue": ""
+         }
+        }
+       ]
+      }
+     ],
+     "schemaUrl": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+    }
+   ]
+  }
+ ]
+}
