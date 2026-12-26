@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/hasirciogluhq/xl-otlp/compare/v0.2.0...v0.3.0) (2026-12-26)
+
+
+### Features
+
+* read OTLP metrics sent as Protobuf or JSON ([#5](https://github.com/hasirciogluhq/xl-otlp/issues/5)) ([d033be0](https://github.com/hasirciogluhq/xl-otlp/commit/d033be00d24457d564513fb48148cc6e66f945b6))
+
 ## [0.2.0](https://github.com/hasirciogluhq/xl-otlp/compare/v0.1.0...v0.2.0) (2026-12-26)
 
 
