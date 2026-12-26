@@ -1,0 +1,180 @@
+// Both encodings against bytes of the official Protobuf library (test/fixtures.py), and against broken input.
+from "std" import String, Vec, Option, Result, Suite, T, suiteInit, test, suiteRun, expectEq, expectTrue, expectEqStr, fsReadAllString
+from "std" import threadStart, threadJoin
+from "github.com/hasirciogluhq/xl-proto" import protoEncode
+from "../src/index" import Encoding, readLogs, readLogsWithin, ExportLogsServiceRequest, LogRecord, Value, Level, attribute, Problem
+from "../src/index" import ProblemKind, defaultLimits, badRequestBody
+
+fn data(name: str) -> String {
+    local path = String("test/data/")
+    path.append(name)
+    return fsReadAllString(path.cstr())
+}
+
+fn read(input: str) -> Result<ExportLogsServiceRequest, Problem> { return readLogs(&String(input), Encoding.Json) }
+
+/// The record of a request that has one, written with these members.
+fn record(members: str) -> LogRecord {
+    local s = String("{\"resourceLogs\":[{\"scopeLogs\":[{\"logRecords\":[{")
+    s.append(members)
+    s.append("}]}]}]}")
+    return readLogs(&s, Encoding.Json).unwrap().resourceLogs.get(0).scopeLogs.get(0).logRecords.pop()
+}
+
+/// The same with this member in its body.
+fn withBody(member: str) -> LogRecord {
+    local s = String("\"body\":{")
+    s.append(member)
+    s.append("}")
+    return record(s.asStr())
+}
+
+fn problemOf(input: str) -> String {
+    switch read(input) {
+        case Result.Ok(v) { return String("ok") }
+        case Result.Err(p) { return p.text() }
+    }
+}
+
+/// Reading either file gives the message whose bytes the official library wrote.
+fn sameAsOfficial(t: *T, json: str, pb: str) {
+    local bytes = data(pb)
+    local fromJson = readLogs(&data(json), Encoding.Json).unwrap()
+    local fromBytes = readLogs(&bytes, Encoding.Protobuf).unwrap()
+    expectTrue(t, bytes.length() > 100)
+    expectTrue(t, protoEncode(&fromJson).equals(&bytes))
+    expectTrue(t, protoEncode(&fromBytes).equals(&bytes))
+}
+
+fn officialExamples(t: *T) {
+    sameAsOfficial(t, "logs.json", "logs.pb")
+    sameAsOfficial(t, "events.json", "events.pb")
+}
+
+fn everyKindOfValue(t: *T) { sameAsOfficial(t, "random.json", "random.pb") }
+
+fn fieldsOfARecord(t: *T) {
+    local logs = readLogs(&data("logs.json"), Encoding.Json).unwrap()
+    expectEq(t, logs.recordCount() as i64, 1)
+    switch *attribute(&logs.resourceLogs.get(0).resource.attributes, "service.name") {
+        case Value.Text(s) { expectEqStr(t, s.asStr(), "my.service") }
+        default { expectTrue(t, false) }
+    }
+    expectTrue(t, attribute(&logs.resourceLogs.get(0).resource.attributes, "other") == nil)
+    local r = logs.resourceLogs.get(0).scopeLogs.get(0).logRecords.get(0)
+    expectTrue(t, r.level() == Level.Info)
+    expectTrue(t, r.time() == 1544712660300000000)
+    expectEq(t, r.traceId.length() as i64, 16)
+    expectTrue(t, record("\"observedTimeUnixNano\":7").time() == 7)
+}
+
+fn rulesOfTheJsonForm(t: *T) {
+    // Numbers with and without quotes, unknown names, names that are not lowerCamelCase, null.
+    local r = record("\"timeUnixNano\":5,\"observedTimeUnixNano\":\"6\",\"severity_number\":9,\"new\":{\"a\":[1]},\"body\":null,\"flags\":1e0")
+    expectTrue(t, r.timeUnixNano == 5 && r.observedTimeUnixNano == 6 && r.severityNumber == 0 && r.flags == 1)
+    // An id that is not valid counts as missing.
+    expectEq(t, record("\"traceId\":\"xyz\",\"spanId\":\"0000000000000000\"").traceId.length() as i64, 0)
+    expectEq(t, record("\"spanId\":\"0000000000000000\"").spanId.length() as i64, 0)
+    switch withBody("\"stringValue\":\"\"").body.value { case Value.Text(s) { expectEqStr(t, s.asStr(), "") } default { expectTrue(t, false) } }
+    switch withBody("\"stringValue\":null").body.value { case Value.None { } default { expectTrue(t, false) } }
+    switch withBody("\"stringValueStrindex\":4").body.value { case Value.None { } default { expectTrue(t, false) } }
+    switch withBody("\"intValue\":1e+21").body.value { case Value.Double(d) { expectTrue(t, d == 1.0e21) } default { expectTrue(t, false) } }
+    switch withBody("\"stringValue\":\"a\xff\"").body.value { case Value.Text(s) { expectEqStr(t, s.asStr(), "a\xef\xbf\xbd") } default { expectTrue(t, false) } }
+    expectEq(t, read("{}").unwrap().recordCount() as i64, 0)
+}
+
+fn textInBytesIsRepaired(t: *T) {
+    // resourceLogs, scopeLogs, logRecords, severityText "a\xff"
+    local bytes = String("\x0a\x08\x12\x06\x12\x04\x1a\x02a\xff")
+    local logs = readLogs(&bytes, Encoding.Protobuf).unwrap()
+    expectEqStr(t, logs.resourceLogs.get(0).scopeLogs.get(0).logRecords.get(0).severityText.asStr(), "a\xef\xbf\xbd")
+    expectEq(t, readLogs(&String(), Encoding.Protobuf).unwrap().recordCount() as i64, 0)
+}
+
+fn aProblemNamesItsPlace(t: *T) {
+    expectEqStr(t, problemOf("{\"resourceLogs\":[{},{\"scopeLogs\":[{\"logRecords\":[{\"flags\":-1}]}]}]}").asStr(),
+        "resourceLogs[1].scopeLogs[0].logRecords[0]: the number does not fit the type of the field")
+    expectEqStr(t, problemOf("").asStr(), "the input ends too early")
+    expectEqStr(t, problemOf("{} x").asStr(), "there is more behind the value")
+    expectEqStr(t, problemOf("{\"resourceLogs\":[null]}").asStr(), "resourceLogs[0]: an object is expected")
+}
+
+/// A body of lists inside lists, as many as `levels`.
+fn nested(levels: usize) -> String {
+    local s = String("{\"resourceLogs\":[{\"scopeLogs\":[{\"logRecords\":[{\"body\":")
+    s.append(String("{\"arrayValue\":{\"values\":[").repeat(levels))
+    s.append(String("]}}").repeat(levels))
+    s.append("}]}]}]}")
+    return s
+}
+
+fn limitsHold(t: *T) {
+    expectTrue(t, readLogs(&nested(40), Encoding.Json).isOk())
+    expectTrue(t, readLogs(&nested(100000), Encoding.Json).unwrapErr().kind == ProblemKind.LimitExceeded)
+    local unknown = String("{\"x\":")
+    unknown.append(String("[").repeat(100000))
+    expectTrue(t, readLogs(&unknown, Encoding.Json).unwrapErr().kind == ProblemKind.LimitExceeded)
+    local limits = defaultLimits()
+    limits.items = 2
+    expectTrue(t, readLogsWithin(&data("logs.json"), Encoding.Json, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+    expectTrue(t, readLogsWithin(&data("logs.pb"), Encoding.Protobuf, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+    limits = defaultLimits()
+    limits.size = 10
+    expectTrue(t, readLogsWithin(&data("logs.json"), Encoding.Json, &limits).unwrapErr().kind == ProblemKind.LimitExceeded)
+}
+
+struct Deep { json: *String, pb: *String, records: usize }
+
+fn readDeep(p: *void) {
+    local job = p as *Deep
+    job.records = readLogs(job.json, Encoding.Json).unwrap().recordCount() + readLogs(job.pb, Encoding.Protobuf).unwrap().recordCount()
+}
+
+/// 256 KiB is the stack of a thread and of a fiber of xl-fiber. A body that is as deep as the limits allow must fit.
+fn theDeepestBodyFitsASmallStack(t: *T) {
+    local levels: usize = 1
+    while readLogs(&nested(levels + 1), Encoding.Json).isOk() { levels++ }
+    local json = nested(levels)
+    local pb = protoEncode(&readLogs(&json, Encoding.Json).unwrap())
+    local job = Deep { json: &json, pb: &pb, records: 0 }
+    threadJoin(threadStart(readDeep, &job as *void))
+    expectEq(t, levels as i64, 48)
+    expectEq(t, job.records as i64, 2)
+}
+
+/// Every beginning of a JSON body is refused, and no changed byte ends the program.
+fn brokenBodies(t: *T) {
+    local json = data("logs.json").trim()
+    for n in 0..json.length() { expectTrue(t, readLogs(&json.slice(0, n), Encoding.Json).isErr()) }
+    local pb = data("logs.pb")
+    local seed: u32 = 1
+    for round in 0..20000 {
+        local encoding = round % 2 == 0 ? Encoding.Json : Encoding.Protobuf
+        local bytes = encoding == Encoding.Json ? json.clone() : pb.clone()
+        for change in 0..3 {
+            seed = seed * 1664525 + 1013904223
+            local at = (seed >> 8) as usize % bytes.length()
+            seed = seed * 1664525 + 1013904223
+            bytes.ptr[at] = (seed >> 16) as u8
+        }
+        switch readLogs(&bytes, encoding) {
+            case Result.Ok(logs) { logs.recordCount() }
+            case Result.Err(p) { badRequestBody(encoding, &p) }
+        }
+    }
+}
+
+@entry fn main() -> i32 {
+    local s = Suite { }
+    suiteInit(&s)
+    test(&s, "official examples", officialExamples)
+    test(&s, "every kind of value", everyKindOfValue)
+    test(&s, "fields of a record", fieldsOfARecord)
+    test(&s, "rules of the JSON form", rulesOfTheJsonForm)
+    test(&s, "text in bytes is repaired", textInBytesIsRepaired)
+    test(&s, "a problem names its place", aProblemNamesItsPlace)
+    test(&s, "limits hold", limitsHold)
+    test(&s, "the deepest body fits a small stack", theDeepestBodyFitsASmallStack)
+    test(&s, "broken bodies", brokenBodies)
+    return suiteRun(&s)
+}

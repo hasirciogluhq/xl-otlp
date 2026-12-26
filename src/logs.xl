@@ -1,0 +1,81 @@
+// The messages of the logs signal
+// (https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/logs/v1/logs.proto).
+from "std" import String, Vec, assert
+from "github.com/hasirciogluhq/xl-ulak" import ulak
+from "common" import AnyValue, KeyValue, InstrumentationScope, Resource
+
+/// The six ranges of the severity number.
+export enum Level: u8 { Unspecified, Trace, Debug, Info, Warn, Error, Fatal }
+
+@ulak(package = "opentelemetry.proto.logs.v1")
+export class LogRecord {
+    /// When it happened, in nanoseconds since 1970; 0 when the sender did not know.
+    @field(1, fixed) timeUnixNano: u64
+    /// When OpenTelemetry saw it.
+    @field(11, fixed) observedTimeUnixNano: u64
+    /// 1 to 24, 0 without one. `level()` gives the range.
+    @field(2) severityNumber: i32
+    @field(3, bytes) severityText: String
+    @field(5) body: AnyValue
+    @field(6) attributes: Vec<KeyValue>
+    @field(7) droppedAttributesCount: u32
+    /// The low 8 bits are the trace flags of W3C Trace Context.
+    @field(8, fixed) flags: u32
+    /// 16 bytes, or empty when the record belongs to no trace.
+    @field(9, bytes) traceId: String
+    /// 8 bytes, or empty when the record belongs to no span.
+    @field(10, bytes) spanId: String
+    @field(12, bytes) eventName: String
+
+    /// The time to store when there is room for one: when it happened, else when it was seen.
+    fn time(self) -> u64 { return self.timeUnixNano != 0 ? self.timeUnixNano : self.observedTimeUnixNano }
+
+    fn level(self) -> Level { return levelOf(self.severityNumber) }
+}
+
+fn levelOf(severity: i32) -> Level {
+    switch severity {
+        case 1..=4 { return Level.Trace }
+        case 5..=8 { return Level.Debug }
+        case 9..=12 { return Level.Info }
+        case 13..=16 { return Level.Warn }
+        case 17..=20 { return Level.Error }
+        case 21..=24 { return Level.Fatal }
+        default { return Level.Unspecified }
+    }
+}
+
+@test fn everyFourSeveritiesAreALevel() {
+    assert!(levelOf(0) == Level.Unspecified && levelOf(25) == Level.Unspecified && levelOf(-1) == Level.Unspecified)
+    assert!(levelOf(1) == Level.Trace && levelOf(4) == Level.Trace && levelOf(5) == Level.Debug)
+    assert!(levelOf(12) == Level.Info && levelOf(13) == Level.Warn && levelOf(20) == Level.Error && levelOf(24) == Level.Fatal)
+}
+
+@ulak(package = "opentelemetry.proto.logs.v1")
+export class ScopeLogs {
+    @field(1) scope: InstrumentationScope
+    @field(2) logRecords: Vec<LogRecord>
+    @field(3, bytes) schemaUrl: String
+}
+
+@ulak(package = "opentelemetry.proto.logs.v1")
+export class ResourceLogs {
+    @field(1) resource: Resource
+    @field(2) scopeLogs: Vec<ScopeLogs>
+    @field(3, bytes) schemaUrl: String
+}
+
+/// The body of a request to `/v1/logs`.
+@ulak(package = "opentelemetry.proto.collector.logs.v1")
+export class ExportLogsServiceRequest {
+    @field(1) resourceLogs: Vec<ResourceLogs>
+
+    /// The number of records in all resources and scopes.
+    fn recordCount(self) -> usize {
+        local n: usize = 0
+        for r in self.resourceLogs {
+            for s in r.scopeLogs { n += s.logRecords.length() }
+        }
+        return n
+    }
+}

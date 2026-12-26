@@ -1,0 +1,3265 @@
+{
+ "resourceLogs": [
+  {
+   "resource": {
+    "droppedAttributesCount": 1095513148
+   },
+   "scopeLogs": [
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "version": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "attributes": [
+       {
+        "key": "key.0 é",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "key.1",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {},
+           {
+            "kvlistValue": {
+             "values": [
+              {
+               "key": "key.0 é",
+               "value": {
+                "intValue": "0"
+               }
+              },
+              {
+               "key": "key.1çay ☕"
+              }
+             ]
+            }
+           },
+           {}
+          ]
+         }
+        }
+       },
+       {
+        "key": "key.2"
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 13,
+       "severityText": " é",
+       "body": {
+        "intValue": "-1"
+       },
+       "flags": 4294967295,
+       "traceId": "fdc8c0388fe881c3a0661970ef3f6df0",
+       "spanId": "8a34888d396cab3b",
+       "observedTimeUnixNano": "499444204858861561",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "1931323318783886522",
+       "severityNumber": 3,
+       "severityText": "a",
+       "body": {
+        "intValue": "-9223372036854775808"
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "arrayValue": {}
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "intValue": "9223372036854775807"
+         }
+        },
+        {
+         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "BD7425DCB03DE04BF0A4F21E0ADC3EBE",
+       "spanId": "d46d44e5a833b3b8",
+       "observedTimeUnixNano": "1481029977457855668",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "1621101616863820247",
+       "severityNumber": 2,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "boolValue": false
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "1562A11BE30348C7A421E82944385C85",
+       "observedTimeUnixNano": "864006346335039568",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "932609422988928263",
+       "severityNumber": 18,
+       "severityText": "çay ☕",
+       "body": {
+        "intValue": "0"
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "intValue": "9223372036854775807"
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "bytesValue": "kJhY"
+         }
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "bytesValue": "HJCZ"
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "flags": 1,
+       "observedTimeUnixNano": "2196240264249800994",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "severityNumber": 17,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "doubleValue": -0.0
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "traceId": "977e66ccd33e108dee950ecce317edd9",
+       "observedTimeUnixNano": "408621348729368095"
+      },
+      {
+       "severityNumber": 20,
+       "severityText": " é",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "doubleValue": 5e-324
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "kvlistValue": {
+              "values": [
+               {
+                "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 1,
+       "spanId": "63EA0C061A8EDF4F",
+       "observedTimeUnixNano": "629297850821026826",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "1556219390663854397",
+       "severityNumber": 21,
+       "severityText": " é",
+       "body": {
+        "stringValue": "çay ☕"
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "spanId": "3D0323E0030A250C",
+       "observedTimeUnixNano": "740742404422413379"
+      },
+      {
+       "severityNumber": 6,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "intValue": "9223372036854775807"
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "stringValue": " é"
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "spanId": "D090C2603DE74D33",
+       "observedTimeUnixNano": "1889440297405940438"
+      }
+     ]
+    },
+    {
+     "scope": {
+      "name": "çay ☕",
+      "version": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "attributes": [
+       {
+        "key": "key.0",
+        "value": {
+         "bytesValue": "UJYi3w=="
+        }
+       },
+       {
+        "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+        "value": {
+         "doubleValue": 5e-324
+        }
+       },
+       {
+        "key": "key.2çay ☕",
+        "value": {
+         "boolValue": true
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "614588895891889899",
+       "severityNumber": 12,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "bytesValue": "TeiBgQ=="
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1931607158914154814"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 3,
+       "severityText": "çay ☕",
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "boolValue": true
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "arrayValue": {}
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "intValue": "-1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 4294967295,
+       "traceId": "45EC8FC7407E4DF4025C11B754CE23E3",
+       "observedTimeUnixNano": "784644334061287993",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 3,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "arrayValue": {}
+       },
+       "droppedAttributesCount": 7,
+       "flags": 1,
+       "traceId": "fc3c941b06cb79c9a862b60b329de8d3",
+       "observedTimeUnixNano": "1231998512149796457"
+      },
+      {
+       "timeUnixNano": "552556910761191816",
+       "severityNumber": 3,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "doubleValue": 0.5502090845511118
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "key.1"
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 4294967295,
+       "spanId": "3AE6626F48DB27E9",
+       "observedTimeUnixNano": "373592311802072053",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 10,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "doubleValue": 0.21519327003609845
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "flags": 1,
+       "traceId": "15b60766eb751e10abe26e102b0fd4e9",
+       "spanId": "d9ae45f88d6cf899",
+       "observedTimeUnixNano": "1375598257601435262"
+      },
+      {
+       "severityNumber": 14,
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "bytesValue": ""
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "stringValue": "a"
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "6131BAA46916C1565CFAD3F0099B383A",
+       "observedTimeUnixNano": "1736960834006848385",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 8,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0",
+           "value": {
+            "bytesValue": ""
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "spanId": "fa47734a2ac22fc0",
+       "observedTimeUnixNano": "166775935471362917",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 22,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "intValue": "9223372036854775807"
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "246443274841967887",
+       "eventName": "çay ☕"
+      }
+     ],
+     "schemaUrl": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+    },
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "version": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "attributes": [
+       {
+        "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "value": {
+         "kvlistValue": {
+          "values": [
+           {
+            "key": "key.0",
+            "value": {
+             "arrayValue": {
+              "values": [
+               {
+                "boolValue": true
+               },
+               {}
+              ]
+             }
+            }
+           },
+           {
+            "key": "key.1 é",
+            "value": {
+             "arrayValue": {}
+            }
+           },
+           {
+            "key": "key.2",
+            "value": {
+             "bytesValue": "dpZmIw=="
+            }
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "value": {
+         "boolValue": true
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 12,
+       "severityText": "a",
+       "body": {
+        "intValue": "9223372036854775807"
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "doubleValue": 5e-324
+            },
+            {}
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "bytesValue": "gg=="
+         }
+        },
+        {
+         "key": "key.2a",
+         "value": {
+          "doubleValue": 1.7976931348623157e+308
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "traceId": "6B99C83BA7476A7C3906EA015DC2752D",
+       "spanId": "06f53a80bbf69de4",
+       "observedTimeUnixNano": "1300661337551407982",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 22,
+       "severityText": " é",
+       "body": {
+        "intValue": "626814799824"
+       },
+       "droppedAttributesCount": 3,
+       "flags": 4294967295,
+       "traceId": "d5cdc0158dfa34db7ae98c1f21dd87e5",
+       "spanId": "DA6A202DA425E127",
+       "observedTimeUnixNano": "1617047718705309424",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 11,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "stringValue": "a"
+       },
+       "droppedAttributesCount": 4,
+       "observedTimeUnixNano": "1468759559955241768",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 12,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "arrayValue": {}
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "traceId": "b546fbe8c1d2515315382970eb2a5720",
+       "observedTimeUnixNano": "1962274307201633904",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "71039317511931720",
+       "severityNumber": 7,
+       "severityText": "çay ☕",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+           "value": {
+            "bytesValue": "7YJr"
+           }
+          }
+         ]
+        }
+       },
+       "droppedAttributesCount": 1,
+       "traceId": "BA72E748183AFE25C4C1D68ADC825033",
+       "spanId": "1196A64F55EEF295",
+       "observedTimeUnixNano": "1396482034626233853",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "481794887514167713",
+       "severityNumber": 6,
+       "severityText": "çay ☕",
+       "body": {
+        "bytesValue": "cN0zzg=="
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "bytesValue": "1jTdUg=="
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "observedTimeUnixNano": "883729064395902149"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 12,
+       "severityText": "çay ☕",
+       "body": {
+        "intValue": "9223372036854775807"
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "doubleValue": 0.702891902404374
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "key.2 é",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "arrayValue": {
+              "values": [
+               {
+                "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+               },
+               {
+                "intValue": "1063607227604"
+               }
+              ]
+             }
+            },
+            {
+             "doubleValue": "-Infinity"
+            },
+            {
+             "boolValue": false
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "traceId": "9c25f4ae94414892ea50077e79d1f31c",
+       "observedTimeUnixNano": "1243530403735097815",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 24,
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+           "value": {
+            "boolValue": true
+           }
+          },
+          {
+           "key": "key.1",
+           "value": {
+            "doubleValue": "-Infinity"
+           }
+          }
+         ]
+        }
+       },
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "traceId": "D6C09702838F7559CA13A4E966BABB43",
+       "spanId": "faaabadf0b495eaf",
+       "observedTimeUnixNano": "410788422629000758",
+       "eventName": "a"
+      }
+     ],
+     "schemaUrl": " é"
+    }
+   ],
+   "schemaUrl": "a"
+  },
+  {
+   "resource": {
+    "droppedAttributesCount": 2821121521
+   },
+   "scopeLogs": [
+    {
+     "scope": {
+      "version": "a",
+      "attributes": [
+       {
+        "key": "key.0 é",
+        "value": {
+         "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 6,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "doubleValue": 5e-324
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "spanId": "0572feb25849a7d4",
+       "observedTimeUnixNano": "701906188293431737",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 8,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "arrayValue": {
+            "values": [
+             {
+              "doubleValue": 1.5
+             }
+            ]
+           }
+          },
+          {
+           "kvlistValue": {
+            "values": [
+             {
+              "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": {
+               "doubleValue": 1.5
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0çay ☕",
+             "value": {
+              "arrayValue": {
+               "values": [
+                {
+                 "stringValue": " é"
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.1a",
+             "value": {
+              "doubleValue": 5e-324
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1115161024759069388",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 5,
+       "body": {
+        "doubleValue": 1.5
+       },
+       "flags": 4294967295,
+       "spanId": "abf5947e225634b4",
+       "observedTimeUnixNano": "230524840228496600",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 12,
+       "severityText": "a",
+       "body": {
+        "kvlistValue": {}
+       },
+       "attributes": [
+        {
+         "key": "key.0"
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "traceId": "7f3e593caf59f5d1ffba9c483c5e6b76",
+       "spanId": "C2893F369068A273",
+       "observedTimeUnixNano": "1037200270141542856",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 10,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "attributes": [
+        {
+         "key": "key.0a"
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "boolValue": true
+            },
+            {
+             "doubleValue": 0.0
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1107723385590964257"
+      },
+      {
+       "severityNumber": 8,
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0çay ☕",
+           "value": {
+            "doubleValue": 5e-324
+           }
+          },
+          {
+           "key": "key.1a"
+          },
+          {
+           "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+           "value": {
+            "boolValue": true
+           }
+          }
+         ]
+        }
+       },
+       "droppedAttributesCount": 3,
+       "observedTimeUnixNano": "2152229174729107666",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "814487289684109565",
+       "severityNumber": 6,
+       "severityText": " é",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "flags": 4294967295,
+       "traceId": "1a1d936c92ec7feb681b92a9600cf111",
+       "observedTimeUnixNano": "1240761228329184922",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 16,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "doubleValue": "Infinity"
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "doubleValue": "-Infinity"
+         }
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "doubleValue": 1.5
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "flags": 1,
+       "spanId": "0b180e887be17e08",
+       "observedTimeUnixNano": "1874779037081014851",
+       "eventName": " é"
+      }
+     ],
+     "schemaUrl": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+    },
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "attributes": [
+       {
+        "key": "key.0",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {
+            "intValue": "-1"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "a"
+           },
+           {
+            "kvlistValue": {}
+           },
+           {
+            "doubleValue": 5e-324
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "897522942388167005",
+       "severityNumber": 13,
+       "severityText": "çay ☕",
+       "body": {
+        "doubleValue": 0.0
+       },
+       "droppedAttributesCount": 1,
+       "flags": 4294967295,
+       "traceId": "70DA9A10C9B4270B9A50ED4CF579A0D0",
+       "spanId": "f20fe76a8dc35e4c",
+       "observedTimeUnixNano": "224543193729866595",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "731207655818061799",
+       "severityNumber": 10,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "bytesValue": "mP0="
+             }
+            },
+            {
+             "key": "key.1 é",
+             "value": {
+              "bytesValue": "/7BO"
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "flags": 1,
+       "traceId": "b5b7bafa91ab9447457acd7acca84274",
+       "spanId": "ce5278edcaf0dbbd",
+       "observedTimeUnixNano": "1809410405409800006"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 5,
+       "droppedAttributesCount": 1,
+       "flags": 1,
+       "spanId": "CDF7412FC2DD2DC4",
+       "observedTimeUnixNano": "1170312400704475408",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "1258316754963482013",
+       "severityNumber": 3,
+       "severityText": "a",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "bytesValue": "ztS1"
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        },
+        {
+         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "intValue": "495748507442"
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "observedTimeUnixNano": "1647888728238511231",
+       "eventName": " é"
+      },
+      {
+       "severityNumber": 23,
+       "body": {
+        "arrayValue": {
+         "values": [
+          {},
+          {
+           "bytesValue": "g6MB"
+          },
+          {
+           "intValue": "330542924987"
+          }
+         ]
+        }
+       },
+       "droppedAttributesCount": 6,
+       "flags": 1,
+       "traceId": "417E456827918C33E2A01E028B282DBF",
+       "spanId": "4e1aa8839f3f46e0",
+       "observedTimeUnixNano": "1111781081458426675"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 23,
+       "severityText": "çay ☕",
+       "body": {
+        "doubleValue": 1.5
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "key.1a",
+         "value": {
+          "doubleValue": "-Infinity"
+         }
+        },
+        {
+         "key": "key.2 é"
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "flags": 4294967295,
+       "traceId": "DDDA21A564826C92992169FED707278D",
+       "spanId": "54818F86E8E95369",
+       "observedTimeUnixNano": "2045723982194453555",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 21,
+       "severityText": " é",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+           "value": {
+            "kvlistValue": {}
+           }
+          },
+          {
+           "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+           "value": {
+            "bytesValue": "ag=="
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "traceId": "6386D7EC004B0C17F4F8A9D8BAC63B01",
+       "spanId": "7201d544f999e076",
+       "observedTimeUnixNano": "2159475227964472490",
+       "eventName": "çay ☕"
+      },
+      {
+       "severityNumber": 9,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0 é",
+           "value": {
+            "arrayValue": {}
+           }
+          },
+          {
+           "key": "key.1",
+           "value": {
+            "boolValue": true
+           }
+          },
+          {
+           "key": "key.2a",
+           "value": {
+            "intValue": "0"
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "kvlistValue": {}
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 4294967295,
+       "traceId": "13fb8a49392b51bda085b66b1662fab0",
+       "spanId": "3b08fa6e01c4fd55",
+       "observedTimeUnixNano": "1812754695713621743",
+       "eventName": "a"
+      }
+     ],
+     "schemaUrl": "çay ☕"
+    },
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "version": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "503312900357771844",
+       "severityNumber": 1,
+       "severityText": " é",
+       "body": {
+        "kvlistValue": {}
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "spanId": "908ec0feb9f2ec43",
+       "observedTimeUnixNano": "799441630623975156",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 16,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "doubleValue": 1.7976931348623157e+308
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "kvlistValue": {}
+         }
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "bytesValue": "YBZ9RA4="
+         }
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "flags": 1,
+       "observedTimeUnixNano": "1572491226019779203",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 3,
+       "severityText": "a",
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "doubleValue": 1.7976931348623157e+308
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "flags": 1,
+       "observedTimeUnixNano": "1752106839967000168",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "severityNumber": 19,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "bytesValue": "fOCqsA=="
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "9223372036854775807"
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 1,
+       "traceId": "2FBE182D3243119BAA5E48C20D5D632E",
+       "observedTimeUnixNano": "847822491923422528",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "severityNumber": 4,
+       "severityText": " é",
+       "body": {
+        "intValue": "624930698543"
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "bytesValue": ""
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "doubleValue": 5e-324
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "observedTimeUnixNano": "2045870069560345441",
+       "eventName": "a"
+      },
+      {
+       "severityNumber": 20,
+       "severityText": "çay ☕",
+       "body": {
+        "doubleValue": 1.5
+       },
+       "droppedAttributesCount": 2,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1569565558661800884"
+      },
+      {
+       "severityNumber": 3,
+       "severityText": "çay ☕",
+       "body": {
+        "intValue": "-1"
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "bytesValue": ""
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "spanId": "A8A10C1484C89723",
+       "observedTimeUnixNano": "2303026209565767188",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 18,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "doubleValue": 0.0
+       },
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "46FABF7960237F900B4E316B7DB22789",
+       "observedTimeUnixNano": "1565673604514877324",
+       "eventName": " é"
+      }
+     ]
+    }
+   ],
+   "schemaUrl": "çay ☕"
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "key.0a",
+      "value": {
+       "arrayValue": {
+        "values": [
+         {},
+         {
+          "doubleValue": 1.7976931348623157e+308
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "droppedAttributesCount": 2032524895
+   },
+   "scopeLogs": [
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "version": " é"
+     },
+     "logRecords": [
+      {
+       "severityNumber": 17,
+       "severityText": "çay ☕",
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "-1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "flags": 4294967295,
+       "spanId": "E5C6799E5879E14E",
+       "observedTimeUnixNano": "2253897727631435478",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 12,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "traceId": "735509fa237bdb99d6202825aab70e45",
+       "observedTimeUnixNano": "358799721758100179",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 13,
+       "severityText": "çay ☕",
+       "droppedAttributesCount": 7,
+       "flags": 1,
+       "observedTimeUnixNano": "1566242268954437602",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "256238216308232054",
+       "severityNumber": 16,
+       "severityText": "çay ☕",
+       "body": {
+        "intValue": "-1"
+       },
+       "attributes": [
+        {
+         "key": "key.0"
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "flags": 1,
+       "traceId": "cedb6dc8bdc1cefb6d207791fe37b4e8",
+       "observedTimeUnixNano": "1223120520866377274",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 23,
+       "severityText": "çay ☕",
+       "body": {
+        "bytesValue": "AME="
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        },
+        {
+         "key": "key.1a"
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 4294967295,
+       "spanId": "d096f09db3d0536f",
+       "observedTimeUnixNano": "2028594290726407487",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "severityNumber": 5,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "intValue": "1"
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "-1"
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "intValue": "9223372036854775807"
+         }
+        },
+        {
+         "key": "key.2 é",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+             "value": {
+              "intValue": "9223372036854775807"
+             }
+            },
+            {
+             "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1182997562386394761",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 4,
+       "body": {
+        "doubleValue": 1.5
+       },
+       "droppedAttributesCount": 3,
+       "flags": 1,
+       "spanId": "474BFCF04CD4D62E",
+       "observedTimeUnixNano": "288725726926580685",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "severityNumber": 20,
+       "severityText": " é",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "observedTimeUnixNano": "914376231252981743",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      }
+     ],
+     "schemaUrl": "a"
+    },
+    {
+     "scope": {
+      "version": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "attributes": [
+       {
+        "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+        "value": {
+         "intValue": "-9223372036854775808"
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "438661922338964273",
+       "severityNumber": 19,
+       "severityText": " é",
+       "body": {
+        "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+       },
+       "droppedAttributesCount": 7,
+       "flags": 4294967295,
+       "traceId": "39bec4135b67773f6504ee655bce8bc7",
+       "observedTimeUnixNano": "1592448655750074937",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 16,
+       "severityText": "a",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "boolValue": false
+             }
+            },
+            {
+             "key": "key.1 é",
+             "value": {
+              "arrayValue": {
+               "values": [
+                {
+                 "kvlistValue": {
+                  "values": [
+                   {
+                    "key": "key.0çay ☕",
+                    "value": {
+                     "boolValue": true
+                    }
+                   },
+                   {
+                    "key": "key.1çay ☕",
+                    "value": {
+                     "boolValue": false
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "stringValue": " é"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "bytesValue": "Qg=="
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "traceId": "f47e560582c98bf474fbf9dbf9bcdf4f",
+       "spanId": "B4C32F47EA6C12B9",
+       "observedTimeUnixNano": "2255331470996653829",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 18,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "boolValue": false
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "key.1a"
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "arrayValue": {
+              "values": [
+               {
+                "boolValue": false
+               }
+              ]
+             }
+            },
+            {
+             "stringValue": "a"
+            },
+            {
+             "arrayValue": {
+              "values": [
+               {
+                "doubleValue": "-Infinity"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "observedTimeUnixNano": "643638659553101088",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "severityNumber": 22,
+       "severityText": "a",
+       "body": {
+        "doubleValue": -0.0
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 1,
+       "traceId": "38920D89EE5FB14A3266AD16E228A883",
+       "spanId": "3838763542c893b4",
+       "observedTimeUnixNano": "686775107072302159"
+      },
+      {
+       "timeUnixNano": "2129038691717763602",
+       "severityNumber": 3,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0 é"
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "stringValue": "a"
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "0740F33EB99CA2BEFD193735BC801581",
+       "observedTimeUnixNano": "238175117122121738",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "1760154344611913100",
+       "severityNumber": 15,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "doubleValue": 1.5
+          },
+          {
+           "boolValue": false
+          },
+          {
+           "kvlistValue": {}
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "intValue": "82008223918"
+            },
+            {}
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "intValue": "9223372036854775807"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "bytesValue": "Ow=="
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "spanId": "1B08F4DA4ACC1269",
+       "observedTimeUnixNano": "1528891385565405655",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "1518708597848496794",
+       "severityNumber": 24,
+       "droppedAttributesCount": 2,
+       "spanId": "22c32ae433a9ce25",
+       "observedTimeUnixNano": "1745855414915935661",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "1996783720968086769",
+       "severityNumber": 12,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "kvlistValue": {}
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "bytesValue": "mA=="
+         }
+        },
+        {
+         "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "doubleValue": "Infinity"
+         }
+        },
+        {
+         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "arrayValue": {}
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "traceId": "EC4367A537E9214DDE2CF664F33F9644",
+       "observedTimeUnixNano": "212102881396122815",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ],
+     "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "scope": {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     "logRecords": [
+      {
+       "severityNumber": 10,
+       "severityText": "çay ☕",
+       "body": {
+        "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕"
+        },
+        {
+         "key": "key.1a",
+         "value": {
+          "bytesValue": "xDY="
+         }
+        },
+        {
+         "key": "key.2a",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "flags": 1,
+       "traceId": "acc012c030ae068d8678d208b0d730a3",
+       "spanId": "f7992d952e55fc12",
+       "observedTimeUnixNano": "2080351604494962498",
+       "eventName": " é"
+      },
+      {
+       "timeUnixNano": "731415627820630252",
+       "severityNumber": 11,
+       "severityText": "çay ☕",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "stringValue": ""
+          },
+          {
+           "boolValue": false
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "stringValue": "a"
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "doubleValue": -0.0
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 1,
+       "observedTimeUnixNano": "1894205889309403708",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 16,
+       "severityText": "çay ☕",
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0 é"
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "bytesValue": "jvG/"
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "traceId": "2AAA6FD254B72D8BAB6B3B135182FB8C",
+       "spanId": "814FF4562C4C00ED",
+       "observedTimeUnixNano": "1700672419373503925",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "2044983378011198953",
+       "severityNumber": 18,
+       "severityText": " é",
+       "body": {
+        "stringValue": " é"
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "intValue": "-1"
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "bytesValue": "Wt0luQ=="
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "observedTimeUnixNano": "1629950908029107445",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "506753357303271703",
+       "severityNumber": 15,
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "kvlistValue": {
+               "values": [
+                {
+                 "key": "key.0çay ☕",
+                 "value": {
+                  "arrayValue": {}
+                 }
+                },
+                {
+                 "key": "key.1a",
+                 "value": {
+                  "boolValue": true
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "doubleValue": "-Infinity"
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 1,
+       "observedTimeUnixNano": "32166247070491793",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "body": {
+        "stringValue": " é"
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "kvlistValue": {
+               "values": [
+                {
+                 "key": "key.0a",
+                 "value": {
+                  "doubleValue": 1.7976931348623157e+308
+                 }
+                },
+                {
+                 "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                 "value": {
+                  "arrayValue": {
+                   "values": [
+                    {
+                     "doubleValue": 0.0
+                    },
+                    {
+                     "kvlistValue": {
+                      "values": [
+                       {
+                        "key": "key.0çay ☕",
+                        "value": {
+                         "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                        }
+                       },
+                       {
+                        "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                        "value": {
+                         "stringValue": " é"
+                        }
+                       },
+                       {
+                        "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                        "value": {
+                         "boolValue": false
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 }
+                },
+                {
+                 "key": "key.2 é",
+                 "value": {
+                  "boolValue": true
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+            },
+            {
+             "key": "key.2 é",
+             "value": {
+              "stringValue": "çay ☕"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "key.2çay ☕",
+         "value": {
+          "arrayValue": {}
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "flags": 4294967295,
+       "traceId": "6870F59352841FAA0500A99E1338C3F3",
+       "spanId": "fbeacad3f5e529b5",
+       "observedTimeUnixNano": "1123729698622176313",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 1,
+       "severityText": "a",
+       "body": {
+        "bytesValue": "Bg=="
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "bytesValue": "M0s="
+         }
+        }
+       ],
+       "droppedAttributesCount": 5,
+       "spanId": "B884DC209105F3C7",
+       "observedTimeUnixNano": "2024441388780020135",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "969460728346288918",
+       "severityNumber": 2,
+       "severityText": "a",
+       "body": {
+        "intValue": "165879685445"
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "bytesValue": ""
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "doubleValue": 1.5
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "spanId": "74b2553ee60291b6",
+       "observedTimeUnixNano": "1064015148887927462",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      }
+     ],
+     "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "schemaUrl": "a"
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "key.0",
+      "value": {
+       "bytesValue": "GMyN"
+      }
+     }
+    ],
+    "droppedAttributesCount": 1468421801
+   },
+   "scopeLogs": [
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "version": "çay ☕"
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 21,
+       "severityText": "çay ☕",
+       "body": {
+        "doubleValue": 5e-324
+       },
+       "droppedAttributesCount": 3,
+       "traceId": "0C868CD77FB48B4FCBB893C0FC542016",
+       "observedTimeUnixNano": "1263721193194024670",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "1376403187627234149",
+       "severityNumber": 5,
+       "severityText": "a",
+       "droppedAttributesCount": 2,
+       "spanId": "c7cc24ac98f2d10f",
+       "observedTimeUnixNano": "1179043029758050607",
+       "eventName": " é"
+      },
+      {
+       "severityNumber": 10,
+       "body": {
+        "boolValue": true
+       },
+       "droppedAttributesCount": 4,
+       "traceId": "3F871C8FDEA51B36BAAB0D7821653A33",
+       "spanId": "25eb9c4b85fcea94",
+       "observedTimeUnixNano": "781980248307064581",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "2237115304345096776",
+       "severityNumber": 1,
+       "severityText": "çay ☕",
+       "body": {
+        "boolValue": true
+       },
+       "droppedAttributesCount": 2,
+       "flags": 1,
+       "observedTimeUnixNano": "1043701584495070247",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 4,
+       "body": {
+        "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 1,
+       "traceId": "831D6A26F0C21E3BD60E090B937263BF",
+       "observedTimeUnixNano": "1675139241799582310",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "124618872099594316",
+       "severityNumber": 2,
+       "severityText": " é",
+       "body": {
+        "bytesValue": "c1s="
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+            },
+            {
+             "intValue": "9223372036854775807"
+            },
+            {
+             "bytesValue": "mg=="
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "stringValue": "a"
+         }
+        },
+        {
+         "key": "key.2",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "doubleValue": "Infinity"
+            },
+            {
+             "bytesValue": "09J0"
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 1,
+       "spanId": "4ab5fbb879634208",
+       "observedTimeUnixNano": "267328246624156384",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 15,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0a",
+           "value": {
+            "boolValue": true
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "bytesValue": "q8exUCs="
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0",
+             "value": {
+              "arrayValue": {
+               "values": [
+                {
+                 "bytesValue": "tpfq"
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.1",
+             "value": {
+              "boolValue": false
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "flags": 1,
+       "observedTimeUnixNano": "2209233657235998191",
+       "eventName": "a"
+      },
+      {
+       "severityNumber": 1,
+       "body": {
+        "bytesValue": "eac="
+       },
+       "droppedAttributesCount": 5,
+       "traceId": "68CE43A616A2225BC39541BCA41864F6",
+       "spanId": "3EA4FB81926034EF",
+       "observedTimeUnixNano": "1232718670426658188",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ],
+     "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "scope": {
+      "name": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "attributes": [
+       {
+        "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "value": {
+         "intValue": "-1"
+        }
+       },
+       {
+        "key": "key.1çay ☕",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {
+            "bytesValue": ""
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityText": "a",
+       "body": {
+        "doubleValue": "-Infinity"
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "bytesValue": "bg=="
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1",
+         "value": {
+          "doubleValue": 1.5
+         }
+        },
+        {
+         "key": "key.2a",
+         "value": {
+          "intValue": "9223372036854775807"
+         }
+        }
+       ],
+       "traceId": "50c20639a85c6f5eee949381e024ece3",
+       "observedTimeUnixNano": "1310769716169438522"
+      },
+      {
+       "severityNumber": 2,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "bytesValue": "kw=="
+       },
+       "droppedAttributesCount": 1,
+       "flags": 4294967295,
+       "traceId": "27E732B262710ADE35FB1E3610B94A16",
+       "observedTimeUnixNano": "830863114697805987",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 1,
+       "severityText": "çay ☕",
+       "body": {
+        "bytesValue": "re3vFg=="
+       },
+       "attributes": [
+        {
+         "key": "key.0çay ☕",
+         "value": {
+          "arrayValue": {}
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "stringValue": " é"
+         }
+        },
+        {
+         "key": "key.2 é",
+         "value": {
+          "bytesValue": ""
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "flags": 4294967295,
+       "traceId": "610c7959ce1cb122d91dfa7ca67e7c11",
+       "spanId": "1b4f0eaadb66d4bd",
+       "observedTimeUnixNano": "83484404144819940",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 8,
+       "severityText": "çay ☕",
+       "body": {
+        "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "intValue": "392037371474"
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+             "value": {
+              "doubleValue": "Infinity"
+             }
+            },
+            {
+             "key": "key.1a",
+             "value": {
+              "bytesValue": ""
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "bytesValue": "szGVvg=="
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 1,
+       "spanId": "0855654BF81F9029",
+       "observedTimeUnixNano": "721886670878508422"
+      },
+      {
+       "severityNumber": 14,
+       "severityText": "a",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0 é",
+           "value": {
+            "bytesValue": "V12Lyw=="
+           }
+          },
+          {
+           "key": "key.1a",
+           "value": {
+            "kvlistValue": {
+             "values": [
+              {
+               "key": "key.0",
+               "value": {
+                "arrayValue": {
+                 "values": [
+                  {
+                   "boolValue": false
+                  },
+                  {
+                   "bytesValue": ""
+                  },
+                  {
+                   "bytesValue": "EnA="
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "key": "key.1a",
+               "value": {
+                "doubleValue": 0.8513231284040593
+               }
+              },
+              {
+               "key": "key.2çay ☕",
+               "value": {
+                "intValue": "9223372036854775807"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "key": "key.2",
+           "value": {
+            "bytesValue": "IcJSVg=="
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0",
+             "value": {
+              "intValue": "-9223372036854775808"
+             }
+            },
+            {
+             "key": "key.1",
+             "value": {
+              "kvlistValue": {
+               "values": [
+                {
+                 "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                 "value": {
+                  "intValue": "9223372036854775807"
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.2",
+             "value": {
+              "bytesValue": "aSM="
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 1,
+       "observedTimeUnixNano": "2265037226714170491"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 23,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "doubleValue": 5e-324
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "stringValue": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 4,
+       "flags": 1,
+       "traceId": "0102F83BF047EC8D0093E3B4998C6A6D",
+       "spanId": "EB7F3E75E8CCAC82",
+       "observedTimeUnixNano": "416155320498460427",
+       "eventName": "a"
+      },
+      {
+       "timeUnixNano": "1644562293738481459",
+       "severityNumber": 5,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "stringValue": ""
+       },
+       "attributes": [
+        {
+         "key": "key.0a",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "kvlistValue": {
+               "values": [
+                {
+                 "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                {
+                 "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                 "value": {
+                  "intValue": "-9223372036854775808"
+                 }
+                },
+                {
+                 "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                 "value": {
+                  "kvlistValue": {
+                   "values": [
+                    {
+                     "key": "key.0çay ☕",
+                     "value": {
+                      "bytesValue": "1w=="
+                     }
+                    },
+                    {
+                     "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                     "value": {
+                      "doubleValue": 0.0
+                     }
+                    },
+                    {
+                     "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "key": "key.1 é",
+             "value": {
+              "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+             }
+            },
+            {
+             "key": "key.2a",
+             "value": {
+              "kvlistValue": {
+               "values": [
+                {
+                 "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                 "value": {
+                  "bytesValue": "JjMFGmM="
+                 }
+                },
+                {
+                 "key": "key.1",
+                 "value": {
+                  "kvlistValue": {
+                   "values": [
+                    {
+                     "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+                     "value": {
+                      "kvlistValue": {
+                       "values": [
+                        {
+                         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                        },
+                        {
+                         "key": "key.1a",
+                         "value": {
+                          "intValue": "9223372036854775807"
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    },
+                    {
+                     "key": "key.1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                     "value": {
+                      "kvlistValue": {
+                       "values": [
+                        {
+                         "key": "key.0çay ☕",
+                         "value": {
+                          "stringValue": "çay ☕"
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1a",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "key.2😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ],
+       "droppedAttributesCount": 7,
+       "flags": 1,
+       "traceId": "9C550C73E77F9FD04AD18088B47D3E71",
+       "observedTimeUnixNano": "1693871259056003458"
+      },
+      {
+       "severityNumber": 11,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "doubleValue": 0.1741455651843582
+          },
+          {
+           "boolValue": true
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "stringValue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+         }
+        },
+        {
+         "key": "key.1çay ☕",
+         "value": {
+          "bytesValue": "nZTz"
+         }
+        },
+        {
+         "key": "key.2 é",
+         "value": {
+          "bytesValue": "EeHUlFE="
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 1,
+       "traceId": "A930E565A72BA00346133563FEC3B37C",
+       "spanId": "f7ac3a4daff5a4bd",
+       "observedTimeUnixNano": "349804476659361664",
+       "eventName": " é"
+      }
+     ],
+     "schemaUrl": "a"
+    },
+    {
+     "scope": {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "version": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+      "attributes": [
+       {
+        "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+        "value": {
+         "arrayValue": {
+          "values": [
+           {
+            "boolValue": true
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "key.1a",
+        "value": {
+         "intValue": "-1"
+        }
+       }
+      ]
+     },
+     "logRecords": [
+      {
+       "severityText": "çay ☕",
+       "body": {
+        "bytesValue": "4Nb+"
+       },
+       "attributes": [
+        {
+         "key": "key.0 é",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "bytesValue": "lqScyA=="
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "intValue": "-9223372036854775808"
+         }
+        }
+       ],
+       "droppedAttributesCount": 2,
+       "flags": 1,
+       "traceId": "A094A999163064982D5382E17B1F22A9",
+       "spanId": "D0198835E0EF62C9",
+       "observedTimeUnixNano": "967878071338810756",
+       "eventName": "a"
+      },
+      {
+       "severityNumber": 9,
+       "body": {
+        "boolValue": false
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "doubleValue": 5e-324
+            },
+            {
+             "intValue": "-9223372036854775808"
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "traceId": "a72aecce8f5fde594c15df17951cffce",
+       "observedTimeUnixNano": "2008967171890470920",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "severityNumber": 18,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "body": {
+        "boolValue": true
+       },
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "kvlistValue": {}
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "stringValue": "a"
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "bytesValue": "CnlLI0c="
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "droppedAttributesCount": 1,
+       "flags": 1,
+       "traceId": "7fa84022129784d98c1f76553eac509b",
+       "observedTimeUnixNano": "1019235545612395927",
+       "eventName": "çay ☕"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 12,
+       "severityText": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+       "body": {
+        "doubleValue": 5e-324
+       },
+       "flags": 4294967295,
+       "observedTimeUnixNano": "149537953581994175",
+       "eventName": " é"
+      },
+      {
+       "severityNumber": 10,
+       "body": {
+        "bytesValue": "3U1RWe4="
+       },
+       "attributes": [
+        {
+         "key": "key.0😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "intValue": "1"
+            },
+            {
+             "intValue": "1"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.1 é",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "kvlistValue": {}
+            },
+            {},
+            {
+             "boolValue": false
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "key.2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+       ],
+       "droppedAttributesCount": 3,
+       "flags": 4294967295,
+       "traceId": "366b30eef1d27afee862a4934193d185",
+       "observedTimeUnixNano": "922985963078453455",
+       "eventName": "😀 \"quoted\" \\ / \n\t\r\b\f\u0001"
+      },
+      {
+       "timeUnixNano": "18446744073709551615",
+       "severityNumber": 7,
+       "severityText": " é",
+       "body": {
+        "kvlistValue": {
+         "values": [
+          {
+           "key": "key.0 é",
+           "value": {
+            "bytesValue": "rXZgDw=="
+           }
+          }
+         ]
+        }
+       },
+       "attributes": [
+        {
+         "key": "key.0",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+         "value": {
+          "boolValue": false
+         }
+        }
+       ],
+       "droppedAttributesCount": 6,
+       "flags": 4294967295,
+       "traceId": "8FE8D55FD053E0E7C8BD2B6AD2BD69C7",
+       "observedTimeUnixNano": "306199662109043148",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "severityNumber": 15,
+       "severityText": " é",
+       "body": {
+        "arrayValue": {
+         "values": [
+          {
+           "intValue": "-9223372036854775808"
+          },
+          {
+           "arrayValue": {
+            "values": [
+             {
+              "bytesValue": "3eUd"
+             },
+             {
+              "stringValue": "a"
+             },
+             {
+              "bytesValue": ""
+             }
+            ]
+           }
+          },
+          {
+           "stringValue": "çay ☕"
+          }
+         ]
+        }
+       },
+       "flags": 1,
+       "traceId": "d6e02f1101c30dc0cf8ce1cb60b0c7fa",
+       "observedTimeUnixNano": "57078016362707116",
+       "eventName": "a"
+      },
+      {
+       "severityNumber": 20,
+       "severityText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "attributes": [
+        {
+         "key": "key.0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "key.1 é"
+        },
+        {
+         "key": "key.2çay ☕",
+         "value": {
+          "kvlistValue": {
+           "values": [
+            {
+             "key": "key.0a",
+             "value": {
+              "doubleValue": "Infinity"
+             }
+            },
+            {
+             "key": "key.1😀 \"quoted\" \\ / \n\t\r\b\f\u0001",
+             "value": {
+              "kvlistValue": {}
+             }
+            },
+            {
+             "key": "key.2çay ☕",
+             "value": {
+              "boolValue": false
+             }
+            }
+           ]
+          }
+         }
+        }
+       ],
+       "spanId": "3df5691759feaf4e",
+       "observedTimeUnixNano": "1590217568875996646",
+       "eventName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ],
+     "schemaUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "schemaUrl": " é"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[package]
+name = "xl-otlp"
+description = "Reads OpenTelemetry data (OTLP) sent as Protobuf or JSON"
+root = "src"
+
+[dependencies]
+"github.com/hasirciogluhq/xl-ulak" = "v0.1.0"
+"github.com/hasirciogluhq/xl-proto" = "v0.1.0"

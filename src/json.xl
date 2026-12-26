@@ -1,0 +1,155 @@
+// The messages in the JSON form of OTLP (https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding). It differs from the one of
+// Protobuf: ids are hex, enums are numbers only, names are only valid in lowerCamelCase, and unknown names are passed over.
+from "std" import String, Vec, Option, format
+from "github.com/hasirciogluhq/xl-ulak" import create, UlakMessage
+from "common" import Value, AnyValue, ArrayValue, KeyValueList, KeyValue, InstrumentationScope, Resource
+from "logs" import ExportLogsServiceRequest, ResourceLogs, ScopeLogs, LogRecord
+from "number" import parseWhole
+from "reader" import JsonReader
+
+export fn readLogsRequest(r: *JsonReader, out: *ExportLogsServiceRequest) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resourceLogs" { readList(r, &out.resourceLogs, readResourceLogs, "resourceLogs") }
+        else { r.skip() }
+    }
+}
+
+/// Appends the elements of a list, each read by `read`. A failure gets `name` and the index in its path.
+fn readList<T: UlakMessage, F: fn(*JsonReader, *T)>(r: *JsonReader, out: *Vec<T>, read: F, name: str) {
+    if !r.list() { return }
+    while r.item() {
+        // An element cannot be missing, unlike a field.
+        if r.peek() == b'n' { r.unexpected("an object is expected") }
+        out.push(create<T>())
+        read(r, out.get(out.length() - 1))
+        if r.failed { r.problem.within(format("{}[{}]", name, out.length() - 1).asStr()) }
+    }
+}
+
+fn readResourceLogs(r: *JsonReader, out: *ResourceLogs) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "resource" { readResource(r, &out.resource) }
+        else if r.key == "scopeLogs" { readList(r, &out.scopeLogs, readScopeLogs, "scopeLogs") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readScopeLogs(r: *JsonReader, out: *ScopeLogs) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "scope" { readScope(r, &out.scope) }
+        else if r.key == "logRecords" { readList(r, &out.logRecords, readLogRecord, "logRecords") }
+        else if r.key == "schemaUrl" { r.text(&out.schemaUrl) }
+        else { r.skip() }
+    }
+}
+
+fn readLogRecord(r: *JsonReader, out: *LogRecord) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "timeUnixNano" { out.timeUnixNano = r.u64() }
+        else if r.key == "observedTimeUnixNano" { out.observedTimeUnixNano = r.u64() }
+        else if r.key == "severityNumber" { out.severityNumber = r.i32() }
+        else if r.key == "severityText" { r.text(&out.severityText) }
+        else if r.key == "body" { readValue(r, &out.body) }
+        else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else if r.key == "flags" { out.flags = r.u32() }
+        else if r.key == "traceId" { r.id(&out.traceId) }
+        else if r.key == "spanId" { r.id(&out.spanId) }
+        else if r.key == "eventName" { r.text(&out.eventName) }
+        else { r.skip() }
+    }
+}
+
+fn readResource(r: *JsonReader, out: *Resource) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readScope(r: *JsonReader, out: *InstrumentationScope) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "name" { r.text(&out.name) }
+        else if r.key == "version" { r.text(&out.version) }
+        else if r.key == "attributes" { readList(r, &out.attributes, readKeyValue, "attributes") }
+        else if r.key == "droppedAttributesCount" { out.droppedAttributesCount = r.u32() }
+        else { r.skip() }
+    }
+}
+
+fn readKeyValue(r: *JsonReader, out: *KeyValue) {
+    if !r.object() { return }
+    while r.member() {
+        if r.key == "key" { r.text(&out.key) }
+        else if r.key == "value" { readValue(r, &out.value) }
+        else { r.skip() }
+    }
+}
+
+fn readValue(r: *JsonReader, out: *AnyValue) {
+    if !r.object() { return }
+    while r.member() {
+        // null is a member that was not sent, also where an empty text would be a value.
+        if r.word("null") { continue }
+        if r.key == "stringValue" {
+            local s = String()
+            r.text(&s)
+            out.value = Value.Text(s)
+        } else if r.key == "boolValue" { out.value = Value.Bool(r.bool()) }
+        else if r.key == "intValue" { out.value = readInt(r) }
+        else if r.key == "doubleValue" {
+            local text = r.number()
+            out.value = Value.Double(r.double(&text))
+        } else if r.key == "arrayValue" { out.value = readArray(r) }
+        else if r.key == "kvlistValue" { out.value = readMap(r) }
+        else if r.key == "bytesValue" {
+            local s = String()
+            r.base64(&s)
+            out.value = Value.Bytes(s)
+        } else { r.skip() }
+    }
+}
+
+/// An `intValue`. One that is no i64 is kept as a double: the JavaScript SDK sends every number without a fraction as an integer, also
+/// 1e21, and one such attribute must not cost the whole request.
+fn readInt(r: *JsonReader) -> Value {
+    local text = r.number()
+    switch parseWhole(&text) {
+        case Option.Some(w) {
+            switch w.toI64() {
+                case Option.Some(v) { return Value.Int(v) }
+                case Option.None { }
+            }
+        }
+        case Option.None { }
+    }
+    return Value.Double(r.double(&text))
+}
+
+fn readArray(r: *JsonReader) -> Value {
+    local out = create<ArrayValue>()
+    if r.object() {
+        while r.member() {
+            if r.key == "values" { readList(r, &out.values, readValue, "values") } else { r.skip() }
+        }
+    }
+    return Value.List(out)
+}
+
+fn readMap(r: *JsonReader) -> Value {
+    local out = create<KeyValueList>()
+    if r.object() {
+        while r.member() {
+            if r.key == "values" { readList(r, &out.values, readKeyValue, "values") } else { r.skip() }
+        }
+    }
+    return Value.Map(out)
+}

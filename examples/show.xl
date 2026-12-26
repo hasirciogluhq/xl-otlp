@@ -1,0 +1,39 @@
+// Prints the records of an OTLP body from a file: xl run examples/show.xl -- test/data/logs.json
+from "std" import println, String, Result, fsReadAllString
+from "std/os" import args
+from "../src/index" import Encoding, readLogs, attribute, Value
+
+fn textOf(value: *Value) -> String {
+    if value == nil { return String("-") }
+    switch *value {
+        case Value.Text(s) { return s.clone() }
+        default { return String("(not a text)") }
+    }
+}
+
+@entry fn main(argc: i32, argv: **u8) -> i32 {
+    local given = args.fromArgv(argc, argv)
+    if given.length() < 2 {
+        println("usage: show FILE.json|FILE.pb")
+        return 2
+    }
+    local path = given.get(1)
+    local body = fsReadAllString(path.cstr())
+    switch readLogs(&body, path.endsWith(".json") ? Encoding.Json : Encoding.Protobuf) {
+        case Result.Err(p) {
+            println("refused: {}", &p.text())
+            return 1
+        }
+        case Result.Ok(logs) {
+            for r in logs.resourceLogs {
+                local service = textOf(attribute(&r.resource.attributes, "service.name"))
+                for s in r.scopeLogs {
+                    for record in s.logRecords {
+                        println("{} {} {}: {}", record.time(), &service, &record.severityText, &textOf(&record.body.value))
+                    }
+                }
+            }
+        }
+    }
+    return 0
+}

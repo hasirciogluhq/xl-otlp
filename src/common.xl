@@ -1,0 +1,65 @@
+// The messages every signal shares: values, attributes, the resource and the scope
+// (https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/common/v1/common.proto).
+//
+// Texts are declared as `bytes`: a sender may write text that is not UTF-8, and a receiver should repair it, not refuse it. That
+// happens in clean.xl. Fields that are not here are passed over, among them the `*_strindex` ones, which only profiles use.
+from "std" import String, Vec, Option
+from "github.com/hasirciogluhq/xl-ulak" import ulak
+
+/// One value of any type. `None` is a value that was sent without content.
+@ulak(bytes = "Text, Bytes")
+export enum Value {
+    None
+    Text(String)
+    Bool(bool)
+    Int(i64)
+    Double(f64)
+    List(ArrayValue)
+    Map(KeyValueList)
+    Bytes(String)
+}
+
+@ulak(package = "opentelemetry.proto.common.v1")
+export class AnyValue {
+    @oneof(1, 2, 3, 4, 5, 6, 7) value: Value
+}
+
+@ulak(package = "opentelemetry.proto.common.v1")
+export class ArrayValue {
+    @field(1) values: Vec<AnyValue>
+}
+
+@ulak(package = "opentelemetry.proto.common.v1")
+export class KeyValueList {
+    @field(1) values: Vec<KeyValue>
+}
+
+@ulak(package = "opentelemetry.proto.common.v1")
+export class KeyValue {
+    @field(1, bytes) key: String
+    @field(2) value: AnyValue
+}
+
+/// The library or module that made the records.
+@ulak(package = "opentelemetry.proto.common.v1")
+export class InstrumentationScope {
+    @field(1, bytes) name: String
+    @field(2, bytes) version: String
+    @field(3) attributes: Vec<KeyValue>
+    @field(4) droppedAttributesCount: u32
+}
+
+/// The service, host or process the data comes from.
+@ulak(package = "opentelemetry.proto.resource.v1")
+export class Resource {
+    @field(1) attributes: Vec<KeyValue>
+    @field(2) droppedAttributesCount: u32
+}
+
+/// The value of the first attribute named `key`, lent from `attributes`; nil without one.
+export fn attribute(attributes: *Vec<KeyValue>, key: str) -> *Value {
+    for a in *attributes {
+        if a.key.equals(key) { return &a.value.value }
+    }
+    return nil
+}
