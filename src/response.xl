@@ -1,0 +1,161 @@
+// The bodies of the answers to an OTLP/HTTP request (https://opentelemetry.io/docs/specs/otlp/#otlphttp-response).
+from "std" import String, Vec, Option, assert, toString
+from "std/encoding/jsonfull" import JsonWriter
+from "github.com/hasirciogluhq/xl-ulak" import ulak, Problem, ProblemKind
+from "github.com/hasirciogluhq/xl-proto" import protoEncode
+from "clean" import cleanText
+from "request" import Encoding
+
+/// The longest message of an answer. A path in it can hold names the sender chose, and an answer has a limit of its own.
+const MAX_MESSAGE: usize = 1024
+
+@ulak(package = "opentelemetry.proto.collector.logs.v1")
+class ExportLogsPartialSuccess {
+    @field(1) rejectedLogRecords: i64
+    @field(2) errorMessage: String
+}
+
+@ulak(package = "opentelemetry.proto.collector.logs.v1")
+class ExportLogsServiceResponse {
+    @field(1) partialSuccess: Option<ExportLogsPartialSuccess>
+}
+
+@ulak(package = "google.protobuf")
+class Any {
+    @field(1) typeUrl: String
+    @field(2, bytes) value: String
+}
+
+@ulak(package = "google.rpc")
+class Status {
+    @field(2) message: String
+    @field(3) details: Vec<Any>
+}
+
+@ulak(package = "google.rpc")
+class FieldViolation {
+    @field(1) field: String
+    @field(2) description: String
+}
+
+@ulak(package = "google.rpc")
+class BadRequest {
+    @field(1) fieldViolations: Vec<FieldViolation>
+}
+
+const BAD_REQUEST = "type.googleapis.com/google.rpc.BadRequest"
+
+fn sendable(text: *String) -> String {
+    local s = text.length() > MAX_MESSAGE ? text.slice(0, MAX_MESSAGE) : text.clone()
+    cleanText(&s)
+    return s
+}
+
+/// The body for status 200 when every record was taken.
+export fn acceptedBody(encoding: Encoding) -> String { return String(encoding == Encoding.Json ? "{}" : "") }
+
+/// The body for status 200 when `rejected` records were not taken, and why. With 0 the message is a warning. The sender does not send
+/// the rejected records again.
+export fn partialLogsBody(encoding: Encoding, rejected: u32, message: *String) -> String {
+    local text = sendable(message)
+    if encoding == Encoding.Protobuf {
+        local part = ExportLogsPartialSuccess()
+        part.rejectedLogRecords = rejected as i64
+        part.errorMessage = text
+        local answer = ExportLogsServiceResponse()
+        answer.partialSuccess = Option.Some(part)
+        return protoEncode(&answer)
+    }
+    local w = JsonWriter()
+    w.beginObject()
+    w.key("partialSuccess")
+    w.beginObject()
+    if rejected > 0 {
+        w.key("rejectedLogRecords")
+        w.valueString(toString(rejected).asStr())
+    }
+    w.key("errorMessage")
+    w.valueString(text.asStr())
+    w.endObject()
+    w.endObject()
+    return w.out.clone()
+}
+
+@test fn aPartialAnswerCountsTheRejectedRecords() {
+    local why = String("too \"old\"")
+    assert!(partialLogsBody(Encoding.Json, 3, &why).equals("{\"partialSuccess\":{\"rejectedLogRecords\":\"3\",\"errorMessage\":\"too \\\"old\\\"\"}}"))
+    assert!(partialLogsBody(Encoding.Json, 0, &why).equals("{\"partialSuccess\":{\"errorMessage\":\"too \\\"old\\\"\"}}"))
+    assert!(partialLogsBody(Encoding.Protobuf, 3, &String("no")).equals("\x0a\x06\x08\x03\x12\x02no"))
+    assert!(acceptedBody(Encoding.Json).equals("{}") && acceptedBody(Encoding.Protobuf).length() == 0)
+}
+
+/// The body for a status of 4xx or 5xx.
+export fn failureBody(encoding: Encoding, message: *String) -> String {
+    local text = sendable(message)
+    if encoding == Encoding.Protobuf {
+        local status = Status()
+        status.message = text
+        return protoEncode(&status)
+    }
+    local w = JsonWriter()
+    w.beginObject()
+    w.key("message")
+    w.valueString(text.asStr())
+    w.endObject()
+    return w.out.clone()
+}
+
+/// The body for status 400, with the place of the problem `readLogs` found.
+export fn badRequestBody(encoding: Encoding, problem: *Problem) -> String {
+    local text = sendable(&problem.text())
+    local field = sendable(&problem.path)
+    local description = sendable(&problem.message)
+    if encoding == Encoding.Protobuf {
+        local bad = BadRequest()
+        local violation = FieldViolation()
+        violation.field = field
+        violation.description = description
+        bad.fieldViolations.push(violation)
+        local detail = Any()
+        detail.typeUrl = String(BAD_REQUEST)
+        detail.value = protoEncode(&bad)
+        local status = Status()
+        status.message = text
+        status.details.push(detail)
+        return protoEncode(&status)
+    }
+    local w = JsonWriter()
+    w.beginObject()
+    w.key("message")
+    w.valueString(text.asStr())
+    w.key("details")
+    w.beginArray()
+    w.beginObject()
+    w.key("@type")
+    w.valueString(BAD_REQUEST)
+    w.key("fieldViolations")
+    w.beginArray()
+    w.beginObject()
+    w.key("field")
+    w.valueString(field.asStr())
+    w.key("description")
+    w.valueString(description.asStr())
+    w.endObject()
+    w.endArray()
+    w.endObject()
+    w.endArray()
+    w.endObject()
+    return w.out.clone()
+}
+
+@test fn aBadRequestNamesTheField() {
+    local p = Problem(ProblemKind.Malformed, "no")
+    p.path = String("a[0]")
+    assert!(badRequestBody(Encoding.Json, &p).equals("{\"message\":\"a[0]: no\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.BadRequest\",\"fieldViolations\":[{\"field\":\"a[0]\",\"description\":\"no\"}]}]}"))
+    assert!(badRequestBody(Encoding.Protobuf, &p).startsWith("\x12\x08a[0]: no\x1a\x39\x0a\x29type.googleapis.com/google.rpc.BadRequest\x12\x0c"))
+}
+
+@test fn aLongMessageIsCut() {
+    local long = String(5000, b'x')
+    assert!(failureBody(Encoding.Json, &long).length() < 1100 && failureBody(Encoding.Protobuf, &long).length() < 1100)
+}

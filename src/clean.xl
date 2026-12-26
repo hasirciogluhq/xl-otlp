@@ -1,0 +1,92 @@
+// What OTLP asks of a receiver after decoding: text that is not UTF-8 gets U+FFFD in place of the broken bytes, and an id that is
+// not valid counts as missing. The same pass serves both encodings.
+from "std" import String, Vec, assert
+from "std/encoding/utf8" import utf8Valid, utf8Decode
+from "std/str" import fromParts
+from "common" import Value, KeyValue
+from "logs" import ExportLogsServiceRequest, LogRecord
+
+const REPLACEMENT = "\xef\xbf\xbd"
+
+export fn cleanLogs(logs: *ExportLogsServiceRequest) {
+    for r in logs.resourceLogs {
+        cleanAttributes(&r.resource.attributes)
+        cleanText(&r.schemaUrl)
+        for s in r.scopeLogs {
+            cleanText(&s.scope.name)
+            cleanText(&s.scope.version)
+            cleanAttributes(&s.scope.attributes)
+            cleanText(&s.schemaUrl)
+            for record in s.logRecords { cleanRecord(record) }
+        }
+    }
+}
+
+fn cleanRecord(record: *LogRecord) {
+    cleanText(&record.severityText)
+    cleanValue(&record.body.value)
+    cleanAttributes(&record.attributes)
+    cleanText(&record.eventName)
+    cleanId(&record.traceId, 16)
+    cleanId(&record.spanId, 8)
+}
+
+fn cleanAttributes(attributes: *Vec<KeyValue>) {
+    for a in *attributes {
+        cleanText(&a.key)
+        cleanValue(&a.value.value)
+    }
+}
+
+fn cleanValue(value: *Value) {
+    switch *value {
+        case Value.Text(s) { cleanText(&s) }
+        case Value.List(list) { for v in list.values { cleanValue(&v.value) } }
+        case Value.Map(map) { cleanAttributes(&map.values) }
+        case Value.None, Value.Bool, Value.Int, Value.Double, Value.Bytes { }
+    }
+}
+
+/// Replaces each byte that belongs to no UTF-8 character.
+export fn cleanText(s: *String) {
+    if utf8Valid(s) { return }
+    local out = String()
+    local at: usize = 0
+    while at < s.length() {
+        local next: usize = 0
+        if utf8Decode(s, at, &next) < 0 { out.append(REPLACEMENT) } else { out.append(fromParts(&s.ptr[at], next - at)) }
+        at = next
+    }
+    *s = out
+}
+
+@test fn brokenBytesAreReplaced() {
+    local s = String("a\xffb\xc3")
+    cleanText(&s)
+    assert!(s.equals("a\xef\xbf\xbdb\xef\xbf\xbd"))
+    local good = String("\xc3\xa7ay")
+    cleanText(&good)
+    assert!(good.equals("\xc3\xa7ay"))
+}
+
+/// Empties an id of another length than `size` or with zeros only.
+fn cleanId(id: *String, size: usize) {
+    if id.length() == size {
+        for i in 0..size {
+            if id.at(i) != 0 { return }
+        }
+    }
+    id.clear()
+}
+
+@test fn onlyAWholeIdStays() {
+    local good = String("\x00\x00\x00\x00\x00\x00\x00\x01")
+    cleanId(&good, 8)
+    assert!(good.length() == 8)
+    local short = String("abc")
+    cleanId(&short, 8)
+    assert!(short.length() == 0)
+    local zeros = String(8, 0)
+    cleanId(&zeros, 8)
+    assert!(zeros.length() == 0)
+}

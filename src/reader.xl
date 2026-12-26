@@ -1,0 +1,437 @@
+// JSON, read in one pass and without a tree: the caller asks for what the message has at this place. The input is not trusted: every
+// step is checked against the end, and `Limits` bounds the size, the depth and the number of elements.
+//
+// The rules are those of the JSON form of Protobuf (https://protobuf.dev/programming-guides/json/): null is a field that was not
+// sent, a number may stand in quotes, bytes are base64 of either alphabet. After the first failure every method gives nothing.
+from "std" import String, Vec, Option, format, assert
+from "std/str" import fromParts, isDigit
+from "std/str/chars" import hexValue
+from "std/encoding/base64" import base64UrlDecodeRaw
+from "std/encoding/hex" import hexDecode
+from "std/encoding/utf8" import utf8Encode
+from "github.com/hasirciogluhq/xl-ulak" import Problem, ProblemKind, Limits
+from "number" import Whole, parseWhole, parseDouble
+
+export class JsonReader {
+    data: *u8
+    at: usize
+    end: usize
+    /// The name of the member `member` found. A view, because it is made for every member of every record: it points into the input,
+    /// or into `unescaped`, and holds until the next member.
+    key: str
+    unescaped: String
+    /// The object or list was just opened, so no comma comes first.
+    first: bool
+    depth: u32
+    items: usize
+    limits: Limits
+    failed: bool
+    problem: Problem
+
+    /// Reads `input`, which must live as long as the reader.
+    fn init(self, input: *String, limits: *Limits) {
+        self.data = input.ptr
+        self.at = 0
+        self.end = input.length()
+        self.key = ""
+        self.unescaped = String()
+        self.first = false
+        self.depth = 0
+        self.items = 0
+        self.limits = *limits
+        self.failed = false
+        self.problem = Problem(ProblemKind.Malformed, "")
+        if self.end > limits.size { self.fail(ProblemKind.LimitExceeded, "the input is longer than the limit") }
+    }
+
+    fn fail(self, kind: ProblemKind, message: str) {
+        if self.failed { return }
+        self.failed = true
+        self.problem = Problem(kind, message)
+        self.problem.offset = self.at
+    }
+
+    /// The next byte that is not white space; 0 at the end, which is no byte of JSON either.
+    fn peek(self) -> u8 {
+        while self.at < self.end {
+            local c = self.data[self.at]
+            if c != b' ' && c != b'\n' && c != b'\r' && c != b'\t' { return c }
+            self.at++
+        }
+        return 0
+    }
+
+    fn unexpected(self, message: str) {
+        if self.at >= self.end { self.fail(ProblemKind.Truncated, "the input ends too early") }
+        else { self.fail(ProblemKind.Malformed, message) }
+    }
+
+    fn take(self, c: u8, message: str) -> bool {
+        if self.failed { return false }
+        if self.peek() != c {
+            self.unexpected(message)
+            return false
+        }
+        self.at++
+        return true
+    }
+
+    fn word(self, text: str) -> bool {
+        if self.failed { return false }
+        self.peek()
+        if self.end - self.at < text.len || fromParts(&self.data[self.at], text.len) != text { return false }
+        self.at += text.len
+        return true
+    }
+
+    /// Nothing but white space may follow the value.
+    fn finish(self) {
+        self.peek()
+        if self.at < self.end { self.fail(ProblemKind.Malformed, "there is more behind the value") }
+    }
+
+    /// One level more, of messages or, in a value that is passed over, of anything.
+    fn deeper(self) {
+        self.depth++
+        if self.depth > self.limits.depth { self.fail(ProblemKind.LimitExceeded, "there are too many levels inside each other") }
+    }
+
+    // ---- objects and lists ----
+
+    /// Goes into an object. False for null and after a failure; then there are no members to ask for.
+    fn object(self) -> bool {
+        if self.word("null") || !self.take(b'{', "an object is expected") { return false }
+        self.first = true
+        self.deeper()
+        return !self.failed
+    }
+
+    /// Goes to the value of the next member and sets `key`. False behind the last one.
+    fn member(self) -> bool {
+        if !self.more(b'}') {
+            self.depth--
+            return false
+        }
+        if self.peek() != b'"' {
+            self.unexpected("a name in quotes is expected")
+            return false
+        }
+        local raw = self.quoted()
+        self.key = raw
+        if raw.len > 0 && hasEscape(raw) {
+            self.unescaped.clear()
+            unescape(raw, &self.unescaped)
+            self.key = self.unescaped.asStr()
+        }
+        return self.take(b':', "a colon is expected")
+    }
+
+    /// Goes into a list. False for null and after a failure.
+    fn list(self) -> bool {
+        if self.word("null") || !self.take(b'[', "a list is expected") { return false }
+        self.first = true
+        return true
+    }
+
+    /// Goes to the next element. False behind the last one.
+    fn item(self) -> bool {
+        if !self.more(b']') { return false }
+        self.items++
+        if self.items > self.limits.items { self.fail(ProblemKind.LimitExceeded, "there are too many elements") }
+        return !self.failed
+    }
+
+    /// True when another entry comes before `close`; else `close` is behind us.
+    fn more(self, close: u8) -> bool {
+        if self.failed { return false }
+        local first = self.first
+        self.first = false
+        if self.peek() == close {
+            self.at++
+            return false
+        }
+        return first || self.take(b',', "a comma or the end is expected")
+    }
+
+    // ---- values ----
+    //
+    // Each gives the empty value for null.
+
+    /// The bytes between the quotes, with their escapes checked but not resolved.
+    fn quoted(self) -> str {
+        if !self.take(b'"', "a text is expected") { return "" }
+        local start = self.at
+        while self.at < self.end {
+            local c = self.data[self.at]
+            if c == b'"' {
+                self.at++
+                return fromParts(&self.data[start], self.at - 1 - start)
+            }
+            if c < 0x20 {
+                self.fail(ProblemKind.Malformed, "a text holds a control character")
+                return ""
+            }
+            if c == b'\\' && !self.escape() { return "" }
+            if c != b'\\' { self.at++ }
+        }
+        self.unexpected("")
+        return ""
+    }
+
+    /// Goes behind the escape at `at`.
+    fn escape(self) -> bool {
+        local left = self.end - self.at
+        local size: usize = left > 1 && self.data[self.at + 1] == b'u' ? 6 : 2
+        local good = left >= size
+        if good && size == 2 {
+            switch self.data[self.at + 1] {
+                case b'"', b'\\', b'/', b'b', b'f', b'n', b'r', b't' { }
+                default { good = false }
+            }
+        }
+        if good && size == 6 {
+            for i in 2..size { good = good && hexValue(self.data[self.at + i]) >= 0 }
+        }
+        if !good { self.fail(ProblemKind.Malformed, "an escape is not valid") }
+        self.at += good ? size : 0
+        return good
+    }
+
+    /// Sets `out` to a text.
+    fn text(self, out: *String) {
+        out.clear()
+        if self.word("null") { return }
+        local raw = self.quoted()
+        if raw.len == 0 { return }
+        if hasEscape(raw) { unescape(raw, out) } else { out.append(raw) }
+    }
+
+    /// The characters of a number, from inside the quotes if it has some.
+    fn number(self) -> String {
+        if self.failed { return String() }
+        if self.peek() == b'"' { return String(self.quoted()) }
+        local start = self.at
+        while self.at < self.end && isNumberPart(self.data[self.at]) { self.at++ }
+        if self.at == start {
+            self.unexpected("a number is expected")
+            return String()
+        }
+        return String(fromParts(&self.data[start], self.at - start))
+    }
+
+    fn outOfRange(self) { self.fail(ProblemKind.OutOfRange, "the number does not fit the type of the field") }
+
+    fn u64(self) -> u64 {
+        if self.word("null") { return 0 }
+        local text = self.number()
+        if self.failed { return 0 }
+        switch parseWhole(&text) {
+            case Option.Some(w) {
+                if !w.negative || w.size == 0 { return w.size }
+            }
+            case Option.None { }
+        }
+        self.outOfRange()
+        return 0
+    }
+
+    fn u32(self) -> u32 {
+        local v = self.u64()
+        if v > 0xffffffff { self.outOfRange() }
+        return self.failed ? 0 : v as u32
+    }
+
+    fn i32(self) -> i32 {
+        if self.word("null") { return 0 }
+        local text = self.number()
+        if self.failed { return 0 }
+        switch parseWhole(&text) {
+            case Option.Some(w) {
+                local v = w.toI64().unwrapOr(0x7fffffffffffffff)
+                if v >= -2147483648 && v <= 2147483647 { return v as i32 }
+            }
+            case Option.None { }
+        }
+        self.outOfRange()
+        return 0
+    }
+
+    fn double(self, text: *String) -> f64 {
+        if self.failed { return 0.0 }
+        switch parseDouble(text) {
+            case Option.Some(v) { return v }
+            case Option.None { self.fail(ProblemKind.Malformed, "a number is not valid") }
+        }
+        return 0.0
+    }
+
+    fn bool(self) -> bool {
+        if self.word("true") { return true }
+        if !self.word("false") && !self.word("null") { self.unexpected("true or false is expected") }
+        return false
+    }
+
+    /// Sets `out` to bytes that were sent as base64.
+    fn base64(self, out: *String) {
+        local text = String()
+        self.text(&text)
+        out.clear()
+        while text.length() > 0 && text.at(text.length() - 1) == b'=' { text = text.slice(0, text.length() - 1) }
+        if text.length() == 0 { return }
+        for i in 0..text.length() {
+            if text.at(i) == b'+' { text.ptr[i] = b'-' }
+            if text.at(i) == b'/' { text.ptr[i] = b'_' }
+        }
+        *out = String(text.length(), 0)
+        local n = base64UrlDecodeRaw(text.ptr, text.length(), out.ptr)
+        if n < 0 { self.fail(ProblemKind.Malformed, "the bytes are not valid base64") }
+        *out = out.slice(0, n < 0 ? 0 : n as usize)
+    }
+
+    /// Sets `out` to an id that was sent as hex. What is no hex gives an empty id: a record is kept without one.
+    fn id(self, out: *String) {
+        local text = String()
+        self.text(&text)
+        out.clear()
+        if text.length() == 0 { return }
+        *out = String(text.length(), 0)
+        local n = hexDecode(text.ptr, text.length(), out.ptr)
+        *out = out.slice(0, n < 0 ? 0 : n as usize)
+    }
+
+    /// Goes behind a value of any kind.
+    fn skip(self) {
+        if self.failed { return }
+        local c = self.peek()
+        if c == b'"' {
+            self.quoted()
+        } else if c == b'{' {
+            if self.object() {
+                while self.member() { self.skip() }
+            }
+        } else if c == b'[' {
+            self.deeper()
+            if self.list() {
+                while self.item() { self.skip() }
+            }
+            self.depth--
+        } else if c == b'-' || isDigit(c) {
+            local text = self.number()
+            self.double(&text)
+        } else if !self.word("true") && !self.word("false") && !self.word("null") {
+            self.unexpected("a value is expected")
+        }
+    }
+}
+
+fn isNumberPart(c: u8) -> bool { return isDigit(c) || c == b'-' || c == b'+' || c == b'.' || c == b'e' || c == b'E' }
+
+fn hasEscape(raw: str) -> bool {
+    for c in raw { if c == b'\\' { return true } }
+    return false
+}
+
+fn unit(raw: str, at: usize) -> i32 {
+    local v = 0
+    for i in at + 2..at + 6 { v = (v << 4) | hexValue(raw[i]) }
+    return v
+}
+
+/// Appends `raw`, whose escapes were checked, with the escapes resolved. Half of a surrogate pair, which JavaScript can send, becomes
+/// U+FFFD.
+fn unescape(raw: str, out: *String) {
+    local i: usize = 0
+    while i < raw.len {
+        if raw[i] != b'\\' {
+            out.push(raw[i])
+            i++
+            continue
+        }
+        local c = raw[i + 1]
+        if c != b'u' {
+            out.push(c == b'n' ? b'\n' : c == b't' ? b'\t' : c == b'r' ? b'\r' : c == b'b' ? 8 : c == b'f' ? 12 : c)
+            i += 2
+            continue
+        }
+        local code = unit(raw, i)
+        i += 6
+        if code >= 0xd800 && code <= 0xdbff && i + 6 <= raw.len && raw[i] == b'\\' && raw[i + 1] == b'u' {
+            local low = unit(raw, i)
+            if low >= 0xdc00 && low <= 0xdfff {
+                code = 0x10000 + ((code - 0xd800) << 10) + (low - 0xdc00)
+                i += 6
+            }
+        }
+        local bytes: [u8; 4] = [0; 4]
+        local n = utf8Encode(code, &bytes[0])
+        if n == 0 { n = utf8Encode(0xfffd, &bytes[0]) }
+        out.append(fromParts(&bytes[0], n))
+    }
+}
+
+#if test
+from "github.com/hasirciogluhq/xl-ulak" import defaultLimits
+
+fn textOf(input: str) -> String {
+    local s = String(input)
+    local limits = defaultLimits()
+    local r = JsonReader(&s, &limits)
+    local out = String()
+    r.text(&out)
+    r.finish()
+    return r.failed ? String("failed") : out
+}
+
+fn skips(input: str) -> bool {
+    local s = String(input)
+    local limits = defaultLimits()
+    limits.depth = 3
+    local r = JsonReader(&s, &limits)
+    r.skip()
+    r.finish()
+    return !r.failed && r.depth == 0
+}
+
+fn bytesOf(input: str) -> String {
+    local s = String(input)
+    local limits = defaultLimits()
+    local r = JsonReader(&s, &limits)
+    local out = String()
+    r.base64(&out)
+    return r.failed ? String("failed") : out
+}
+
+@test fn escapesAreResolved() {
+    assert!(textOf("\"a\\n\\t\\\\\\\"\\/\\u00e7\"").equals("a\n\t\\\"/\xc3\xa7"))
+    assert!(textOf(" \"\\ud83d\\ude00\" ").equals("\xf0\x9f\x98\x80"))
+    assert!(textOf("null").equals("") && textOf("\"\"").equals(""))
+}
+
+@test fn halfASurrogatePairIsReplaced() {
+    assert!(textOf("\"a\\ud83d\"").equals("a\xef\xbf\xbd"))
+    assert!(textOf("\"\\ude00b\"").equals("\xef\xbf\xbdb"))
+    assert!(textOf("\"\\ud83d\\u0041\"").equals("\xef\xbf\xbdA"))
+}
+
+@test fn brokenTextIsRefused() {
+    for s in ["", "\"", "\"a", "\"\\", "\"\\x\"", "\"\\u12\"", "\"\\u12g4\"", "\"a\nb\"", "\"a\" b", "1", "\"a\"\x00"] {
+        assert!(textOf(*s).equals("failed"))
+    }
+}
+
+@test fn anyValueCanBeSkipped() {
+    for s in ["{}", "[]", " [ 1 , -2.5e3 , \"x\" ] ", "{\"a\":[true,false,null],\"b\":{\"c\":1}}", "[[[]]]"] { assert!(skips(*s)) }
+}
+
+@test fn brokenJsonIsRefused() {
+    for s in ["", "{", "[", "[1,]", "[,1]", "[1 2]", "{\"a\"}", "{\"a\":}", "{\"a\":1,}", "{a:1}", "{1:1}", "[1}", "nul", "01", "1-2",
+        "[[[[]]]]", "{} {}", "tru"] {
+        assert!(!skips(*s))
+    }
+}
+
+@test fn base64OfBothAlphabets() {
+    assert!(bytesOf("\"+/8=\"").equals("\xfb\xff") && bytesOf("\"-_8\"").equals("\xfb\xff") && bytesOf("\"\"").equals(""))
+    assert!(bytesOf("\"a\"").equals("failed") && bytesOf("\"a*bc\"").equals("failed"))
+}
+#endif

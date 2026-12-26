@@ -1,0 +1,132 @@
+// Numbers as the JSON form of Protobuf writes them: with or without quotes, and whole numbers also as `1e3` or `2.0`.
+from "std" import String, Option, toF64, assert
+from "std/str" import isDigit
+
+/// A whole number: its sign and its digits as a number.
+export struct Whole {
+    negative: bool
+    size: u64
+}
+
+impl Whole {
+    fn toI64(self: *Whole) -> Option<i64> {
+        local most: u64 = 0x7fffffffffffffff
+        if self.negative { most += 1 }
+        if self.size > most { return Option.None }
+        // The bits of the smallest i64 are those of 2^63, so the cast fits in both directions.
+        return Option.Some(self.negative ? (0 - self.size) as i64 : self.size as i64)
+    }
+}
+
+/// The places of the parts of a JSON number (RFC 8259 section 6).
+struct Parts {
+    negative: bool
+    digits: usize
+    dot: usize
+    exponent: usize
+    end: usize
+}
+
+fn digitsFrom(s: *String, at: usize) -> usize {
+    local i = at
+    while i < s.length() && isDigit(s.at(i)) { i++ }
+    return i
+}
+
+fn split(s: *String) -> Option<Parts> {
+    local n = s.length()
+    local p = Parts { negative: n > 0 && s.at(0) == b'-', digits: 0, dot: 0, exponent: 0, end: n }
+    if p.negative { p.digits = 1 }
+    p.dot = digitsFrom(s, p.digits)
+    if p.dot == p.digits || (s.at(p.digits) == b'0' && p.dot > p.digits + 1) { return Option.None }
+    p.exponent = p.dot
+    if p.dot < n && s.at(p.dot) == b'.' {
+        p.exponent = digitsFrom(s, p.dot + 1)
+        if p.exponent == p.dot + 1 { return Option.None }
+    }
+    if p.exponent == n { return Option.Some(p) }
+    if s.at(p.exponent) != b'e' && s.at(p.exponent) != b'E' { return Option.None }
+    local first = p.exponent + 1
+    if first < n && (s.at(first) == b'+' || s.at(first) == b'-') { first++ }
+    return first < n && digitsFrom(s, first) == n ? Option.Some(p) : Option.None
+}
+
+/// The exponent of a number, held to a range that no result leaves unnoticed.
+fn exponentOf(s: *String, p: *Parts) -> i64 {
+    local e: i64 = 0
+    local negative = false
+    for i in p.exponent..p.end {
+        local c = s.at(i)
+        if c == b'-' { negative = true }
+        if isDigit(c) && e < 1000000000000 { e = e * 10 + (c - b'0') as i64 }
+    }
+    return negative ? 0 - e : e
+}
+
+/// The whole number `s` stands for. None when it is no number, has a fraction or is larger than a u64.
+export fn parseWhole(s: *String) -> Option<Whole> {
+    local p = split(s)?
+    local size: u64 = 0
+    // The place of each digit: 0 for the ones, below 0 for a fraction.
+    local place = exponentOf(s, &p) + (p.dot - p.digits) as i64
+    for i in p.digits..p.exponent {
+        if i == p.dot { continue }
+        place--
+        local d = (s.at(i) - b'0') as u64
+        if place < 0 {
+            if d != 0 { return Option.None }
+            continue
+        }
+        if size > (0xffffffffffffffff - d) / 10 { return Option.None }
+        size = size * 10 + d
+    }
+    while place > 0 && size > 0 {
+        if size > 0xffffffffffffffff / 10 { return Option.None }
+        size *= 10
+        place--
+    }
+    return Option.Some(Whole { negative: p.negative, size: size })
+}
+
+/// The number `s` stands for, with `NaN`, `Infinity` and `-Infinity`. None when it is no number or too large for an f64.
+export fn parseDouble(s: *String) -> Option<f64> {
+    local v: f64 = 0.0
+    local huge: f64 = 1.0e308
+    if s.equals("NaN") { return Option.Some((huge * 10.0) - (huge * 10.0)) }
+    if s.equals("Infinity") { return Option.Some(huge * 10.0) }
+    if s.equals("-Infinity") { return Option.Some(huge * -10.0) }
+    if split(s).isNone() || !toF64(s, &v) || v - v != 0.0 { return Option.None }
+    return Option.Some(v)
+}
+
+#if test
+fn whole(s: str) -> i64 {
+    switch parseWhole(&String(s)) {
+        case Option.Some(w) { return w.toI64().unwrapOr(-77) }
+        case Option.None { return -99 }
+    }
+}
+
+@test fn wholeNumbersInEveryForm() {
+    assert!(whole("0") == 0 && whole("-0") == 0 && whole("42") == 42 && whole("-42") == -42)
+    assert!(whole("1e3") == 1000 && whole("2.0") == 2 && whole("1.25E+2") == 125 && whole("1200e-2") == 12)
+    assert!(whole("0e999999999999999999999") == 0)
+    assert!(whole("9223372036854775807") == 0x7fffffffffffffff && whole("-9223372036854775808") + 1 == -9223372036854775807)
+}
+
+@test fn whatIsNoWholeNumberIsRefused() {
+    for s in ["", "-", "+1", "01", "1.", ".5", "1e", "1e+", "0x1", "1 ", "1.5", "1e-1", "18446744073709551616", "1e20", "NaN"] {
+        assert!(whole(*s) == -99)
+    }
+    assert!(whole("9223372036854775808") == -77 && whole("-9223372036854775809") == -77)
+    assert!(parseWhole(&String("18446744073709551615")).unwrap().size == 0xffffffffffffffff)
+}
+
+@test fn doublesWithTheNamesOfProtobuf() {
+    assert!(parseDouble(&String("-2.5e-1")).unwrap() == -0.25)
+    assert!(parseDouble(&String("Infinity")).unwrap() > 1.0e308 && parseDouble(&String("-Infinity")).unwrap() < -1.0e308)
+    local nan = parseDouble(&String("NaN")).unwrap()
+    assert!(nan != nan)
+    for s in ["", "inf", "nan", "1e999", "1.", "--1"] { assert!(parseDouble(&String(*s)).isNone()) }
+}
+#endif

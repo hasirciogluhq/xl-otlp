@@ -1,0 +1,52 @@
+// The body of an OTLP/HTTP request in either encoding.
+from "std" import String, Option, Result, assert
+from "github.com/hasirciogluhq/xl-ulak" import create, Problem, Limits, defaultLimits
+from "github.com/hasirciogluhq/xl-proto" import protoDecodeWithin
+from "clean" import cleanLogs
+from "json" import readLogsRequest
+from "logs" import ExportLogsServiceRequest
+from "reader" import JsonReader
+
+export enum Encoding { Protobuf, Json }
+
+/// The encoding a `Content-Type` names. None for any other type, which a server answers with 415.
+export fn encodingOf(contentType: *String) -> Option<Encoding> {
+    local end = contentType.find(";")
+    local name = (end < 0 ? contentType.clone() : contentType.slice(0, end as usize)).trim()
+    if name.equalsIgnoreCase("application/x-protobuf") { return Option.Some(Encoding.Protobuf) }
+    if name.equalsIgnoreCase("application/json") { return Option.Some(Encoding.Json) }
+    return Option.None
+}
+
+/// The `Content-Type` of an answer: the same as that of the request.
+export fn contentTypeOf(encoding: Encoding) -> String {
+    return String(encoding == Encoding.Json ? "application/json" : "application/x-protobuf")
+}
+
+@test fn aContentTypeNamesTheEncoding() {
+    assert!(encodingOf(&String("application/x-protobuf")).unwrap() == Encoding.Protobuf)
+    assert!(encodingOf(&String("Application/JSON ; charset=utf-8")).unwrap() == Encoding.Json)
+    assert!(encodingOf(&String("text/plain")).isNone() && encodingOf(&String("")).isNone())
+}
+
+/// Reads the body of a request to `/v1/logs`, already without its gzip.
+export fn readLogs(body: *String, encoding: Encoding) -> Result<ExportLogsServiceRequest, Problem> {
+    local limits = defaultLimits()
+    return readLogsWithin(body, encoding, &limits)
+}
+
+/// The same with limits of your own.
+export fn readLogsWithin(body: *String, encoding: Encoding, limits: *Limits) -> Result<ExportLogsServiceRequest, Problem> {
+    local out = (encoding == Encoding.Json ? readJson(body, limits) : protoDecodeWithin<ExportLogsServiceRequest>(body, limits))?
+    cleanLogs(&out)
+    return Result.Ok(out)
+}
+
+fn readJson(body: *String, limits: *Limits) -> Result<ExportLogsServiceRequest, Problem> {
+    local out = create<ExportLogsServiceRequest>()
+    local r = JsonReader(body, limits)
+    readLogsRequest(&r, &out)
+    r.finish()
+    if r.failed { return Result.Err(r.problem.clone()) }
+    return Result.Ok(out)
+}
